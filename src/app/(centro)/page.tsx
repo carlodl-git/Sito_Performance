@@ -65,8 +65,8 @@ export default function HomePage() {
         full
         eyebrow="Golf Club della Montecchia · Padova"
         title="Montecchia Performance Center"
-        subtitle="Un centro, quattro aree"
-        intro="Palestra e corsi di gruppo, Pilates sul Reformer, fisioterapia e osteopatia, golf indoor."
+        subtitle="Palestra e corsi · Studio Pilates · Wellness · Golf Indoor"
+        intro="Quattro aree in un unico centro, per seguirti in ogni aspetto del tuo benessere."
         image={{
           src: "/images/performance-esterno-tramonto.jpg",
           alt: "La club house del Golf Club della Montecchia al tramonto, vista dal putting green",

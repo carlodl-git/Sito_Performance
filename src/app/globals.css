@@ -90,6 +90,17 @@
     --famiglia: 138 98 52; /* #8A6234, ottone */
     --famiglia-tint: 243 237 227; /* #F3EDE3 */
   }
+  /* Le due famiglie dello Studio Reformer. Compaiono solo nel
+     calendario della pagina Pilates, insieme al Matwork in salvia:
+     servono due colori distinti da quello e tra loro. */
+  [data-famiglia="reformer"] {
+    --famiglia: 154 82 54; /* #9A5236, terracotta: 5.5:1 sull'avorio */
+    --famiglia-tint: 245 235 230; /* #F5EBE6 */
+  }
+  [data-famiglia="circuito-reformer"] {
+    --famiglia: 122 74 110; /* #7A4A6E, prugna: 6.6:1 sull'avorio */
+    --famiglia-tint: 241 235 240; /* #F1EBF0 */
+  }
 }
 
 @layer components {

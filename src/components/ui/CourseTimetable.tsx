@@ -1,11 +1,19 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import {
   schedule,
   scheduleDays,
   famiglie,
   famigliaDi,
   famigliePresenti,
+  istruttoriDi,
   calendarioPerGiorno,
+  fasce,
+  fasciaDi,
   type Famiglia,
+  type Fascia,
+  type ScheduleRow,
 } from "@/data/courses";
 
 /* ============================================================
@@ -20,6 +28,11 @@ import {
    Il colore raggruppa per famiglia (`data-famiglia` sulla cella, token in
    globals.css). Non porta informazione da solo: il nome del corso è
    sempre scritto, e la legenda dice cosa vuol dire ogni colore.
+
+   È un componente client per due cose sole: il filtro per famiglia
+   (la legenda è anche il filtro) e il giorno di oggi. Il giorno si
+   calcola dopo il montaggio: in build non esiste un "oggi", e
+   calcolarlo al render darebbe un errore di idratazione.
    ============================================================ */
 
 /**
@@ -31,23 +44,74 @@ function elenco(voci: string[]): string {
   return `${voci.slice(0, -1).join(", ")} e ${voci[voci.length - 1]}`;
 }
 
-/** Legenda: senza, il colore è decorazione e basta. */
-function Legenda({ corsi }: { corsi?: readonly string[] }) {
-  const presenti = famigliePresenti(corsi);
+/** Indice del giorno di oggi in `scheduleDays` (lunedì = 0), solo lato client. */
+function useOggi(): number | null {
+  const [oggi, setOggi] = useState<number | null>(null);
+  useEffect(() => {
+    setOggi((new Date().getDay() + 6) % 7);
+  }, []);
+  return oggi;
+}
+
+/**
+ * Legenda e filtro insieme: un clic su una famiglia la isola, un
+ * secondo clic torna a tutto. Senza la legenda il colore sarebbe
+ * decorazione e basta.
+ */
+function Legenda({
+  presenti,
+  attiva,
+  onScegli,
+}: {
+  presenti: Famiglia[];
+  attiva: Famiglia | null;
+  onScegli: (f: Famiglia | null) => void;
+}) {
   if (presenti.length < 2) return null;
 
+  const base =
+    "flex items-center gap-2.5 border px-3.5 py-2 text-sm transition-colors";
+
   return (
-    <ul className="mb-8 flex flex-wrap gap-x-6 gap-y-3">
-      {presenti.map((f) => (
-        <li key={f} data-famiglia={f} className="flex items-center gap-2.5">
-          <span
-            className="h-2.5 w-2.5 shrink-0 rounded-full bg-famiglia"
-            aria-hidden
-          />
-          <span className="text-sm text-ink-soft">{famiglie[f].label}</span>
+    <div className="mb-8">
+      <p className="eyebrow mb-3">Filtra per tipo di corso</p>
+      <ul className="flex flex-wrap gap-2">
+        <li>
+          <button
+            type="button"
+            aria-pressed={attiva === null}
+            onClick={() => onScegli(null)}
+            className={`${base} ${
+              attiva === null
+                ? "border-primary bg-primary text-paper"
+                : "border-line text-ink-soft hover:border-primary"
+            }`}
+          >
+            Tutti
+          </button>
         </li>
-      ))}
-    </ul>
+        {presenti.map((f) => (
+          <li key={f} data-famiglia={f}>
+            <button
+              type="button"
+              aria-pressed={attiva === f}
+              onClick={() => onScegli(attiva === f ? null : f)}
+              className={`${base} ${
+                attiva === f
+                  ? "border-famiglia bg-famiglia-tint text-primary"
+                  : "border-line text-ink-soft hover:border-famiglia"
+              }`}
+            >
+              <span
+                className="h-2.5 w-2.5 shrink-0 rounded-full bg-famiglia"
+                aria-hidden
+              />
+              {famiglie[f].label}
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
@@ -55,62 +119,115 @@ function Legenda({ corsi }: { corsi?: readonly string[] }) {
 function Corso({
   nome,
   famiglia,
+  spento = false,
   className = "",
 }: {
   nome: string;
   famiglia?: Famiglia;
+  /** Fuori dal filtro: resta al suo posto, ma si fa da parte. */
+  spento?: boolean;
   className?: string;
 }) {
   return (
     <div
       data-famiglia={famiglia}
-      className={`border-l-2 px-3 py-2.5 text-[0.8125rem] leading-snug ${
+      className={`border-l-2 px-3 py-2.5 text-[0.8125rem] leading-snug transition-opacity ${
         famiglia
           ? "border-famiglia bg-famiglia-tint text-primary"
           : "border-line bg-paper-alt text-primary"
-      } ${className}`}
+      } ${spento ? "opacity-25" : ""} ${className}`}
     >
       {nome}
+      {/* Chi lo tiene: dal nome del corso, i nomi stanno in team.ts. */}
+      {istruttoriDi(nome) && (
+        <span className="mt-1 block text-[0.75rem] leading-snug text-ink-soft">
+          {istruttoriDi(nome)}
+        </span>
+      )}
     </div>
   );
+}
+
+/** Le righe raggruppate per fascia, nell'ordine della giornata. */
+function perFascia(righe: ScheduleRow[]): { fascia: Fascia; righe: ScheduleRow[] }[] {
+  return (Object.keys(fasce) as Fascia[])
+    .map((fascia) => ({
+      fascia,
+      righe: righe.filter((r) => fasciaDi(r.start) === fascia),
+    }))
+    .filter((g) => g.righe.length > 0);
 }
 
 export function CourseTimetable({
   /** Restringe il calendario a certi corsi, per le pagine che ne mostrano una parte. */
   soloCorsi,
+  /** Il calendario da mostrare: di default quello della sala corsi. */
+  calendario = schedule,
 }: {
   soloCorsi?: readonly string[];
+  calendario?: ScheduleRow[];
 }) {
+  const [filtro, setFiltro] = useState<Famiglia | null>(null);
+  const oggi = useOggi();
+
   const righe = soloCorsi
-    ? schedule
+    ? calendario
         .map((r) => ({
           ...r,
           courses: r.courses.map((c) => (c && soloCorsi.includes(c) ? c : null)),
         }))
         .filter((r) => r.courses.some(Boolean))
-    : schedule;
+    : calendario;
 
-  const perGiorno = calendarioPerGiorno(soloCorsi);
-  const giorniPieni = perGiorno.filter((g) => g.lezioni.length > 0);
-  const giorniVuoti = perGiorno.filter((g) => g.lezioni.length === 0);
-
-  if (giorniPieni.length === 0) return null;
+  const perGiorno = calendarioPerGiorno(soloCorsi, calendario);
+  if (!perGiorno.some((g) => g.lezioni.length > 0)) return null;
 
   const corsiMostrati = righe
     .flatMap((r) => r.courses)
     .filter((c): c is string => c !== null);
+  const presenti = famigliePresenti(corsiMostrati);
+
+  const nelFiltro = (corso: string) =>
+    filtro === null || famigliaDi(corso) === filtro;
+
+  /* I giorni senza corsi escono dalla griglia: sabato e domenica vuoti
+     prendevano due colonne su sette e stringevano le altre, con i nomi
+     lunghi spezzati su tre righe. Si dicono in una nota, come su mobile. */
+  const giorniPieni = scheduleDays
+    .map((giorno, i) => ({ giorno, i }))
+    .filter(({ i }) => righe.some((r) => r.courses[i]));
+  const giorniVuoti = scheduleDays.filter(
+    (_, i) => !giorniPieni.some((g) => g.i === i),
+  );
+
+  /* Su telefono il filtro toglie invece di spegnere: in un elenco lungo
+     le righe sbiadite sono solo altra strada da scorrere. */
+  const elencoMobile = perGiorno
+    .map((g, i) => ({ ...g, i, lezioni: g.lezioni.filter((l) => nelFiltro(l.corso)) }))
+    .filter((g) => g.lezioni.length > 0);
+
+  const notaVuoti = giorniVuoti.length > 0 && (
+    <p className="mt-8 border-t border-line pt-4 text-sm text-muted">
+      {elenco([...giorniVuoti])}: nessun corso a calendario.
+    </p>
+  );
 
   return (
     <div>
-      <Legenda corsi={corsiMostrati} />
+      <Legenda presenti={presenti} attiva={filtro} onScegli={setFiltro} />
 
       {/* ---------- Elenco per giorno: telefoni ---------- */}
       <div className="md:hidden">
         <ul className="space-y-8">
-          {giorniPieni.map(({ giorno, lezioni }) => (
+          {elencoMobile.map(({ giorno, i, lezioni }) => (
             <li key={giorno}>
-              <h3 className="eyebrow border-b border-line pb-2 text-primary">
+              <h3 className="eyebrow flex items-center gap-2 border-b border-line pb-2 text-primary">
                 {giorno}
+                {i === oggi && (
+                  <span className="bg-area px-1.5 py-0.5 text-[0.6875rem] text-white">
+                    Oggi
+                  </span>
+                )}
               </h3>
               <ul className="mt-4 space-y-2.5">
                 {lezioni.map((l) => (
@@ -120,7 +237,9 @@ export function CourseTimetable({
                   >
                     <span className="w-[4.5rem] shrink-0 pt-2.5 text-sm tabular-nums text-muted">
                       {l.start}
-                      <span className="block text-xs">→ {l.end}</span>
+                      {l.end && (
+                        <span className="block text-xs">→ {l.end}</span>
+                      )}
                     </span>
                     <Corso
                       nome={l.corso}
@@ -133,28 +252,23 @@ export function CourseTimetable({
             </li>
           ))}
         </ul>
-        {giorniVuoti.length > 0 && (
-          <p className="mt-8 border-t border-line pt-4 text-sm text-muted">
-            {elenco(giorniVuoti.map((g) => g.giorno))}: nessun corso a
-            calendario.
-          </p>
-        )}
+        {notaVuoti}
       </div>
 
       {/* ---------- Griglia settimanale: da tablet in su ---------- */}
       <div className="hidden md:block">
         {/* `table-fixed` e non automatico: con la larghezza a contenuto i
             giorni vuoti si stringono e quelli pieni si allargano, e la
-            settimana esce storta — sabato largo un terzo del lunedì. Un
-            calendario si legge se le colonne valgono tutte uguale. */}
+            settimana esce storta. Un calendario si legge se le colonne
+            valgono tutte uguale. */}
         <table className="w-full table-fixed border-collapse text-left">
           <caption className="sr-only">
             Orario settimanale dei corsi: le ore in riga, i giorni in colonna.
           </caption>
           <colgroup>
-            <col className="w-[4.5rem]" />
-            {scheduleDays.map((d) => (
-              <col key={d} />
+            <col className="w-[5.5rem]" />
+            {giorniPieni.map(({ giorno, i }) => (
+              <col key={giorno} className={i === oggi ? "bg-area/5" : ""} />
             ))}
           </colgroup>
           <thead>
@@ -162,50 +276,78 @@ export function CourseTimetable({
               <th scope="col" className="eyebrow py-4 pr-4 font-medium">
                 Ora
               </th>
-              {scheduleDays.map((day) => (
+              {giorniPieni.map(({ giorno, i }) => (
                 <th
-                  key={day}
+                  key={giorno}
                   scope="col"
-                  className="eyebrow px-1.5 py-4 font-medium"
+                  className={`eyebrow px-1.5 py-4 font-medium ${
+                    i === oggi ? "text-area" : ""
+                  }`}
                 >
-                  {day}
+                  {giorno}
+                  {i === oggi && (
+                    <span className="ml-2 bg-area px-1.5 py-0.5 text-[0.6875rem] text-white">
+                      Oggi
+                    </span>
+                  )}
                 </th>
               ))}
             </tr>
           </thead>
-          <tbody>
-            {righe.map((row) => (
-              <tr
-                key={`${row.start}-${row.end}`}
-                className="border-b border-line"
-              >
+          {perFascia(righe).map(({ fascia, righe: righeFascia }) => (
+            <tbody key={fascia}>
+              <tr>
                 <th
-                  scope="row"
-                  className="whitespace-nowrap py-3 pr-4 align-middle text-left font-normal"
+                  scope="rowgroup"
+                  colSpan={giorniPieni.length + 1}
+                  className="eyebrow pb-2 pt-7 text-left font-medium text-area"
                 >
-                  <span className="block text-sm font-medium tabular-nums text-primary">
-                    {row.start}
-                  </span>
-                  <span className="block text-xs tabular-nums text-muted">
-                    → {row.end}
-                  </span>
+                  {fasce[fascia]}
                 </th>
-                {row.courses.map((course, i) => (
-                  <td key={i} className="px-1.5 py-2 align-middle">
-                    {course ? (
-                      <Corso nome={course} famiglia={famigliaDi(course)} />
-                    ) : (
-                      /* Niente pallino al posto della cella vuota: il vuoto
-                         si legge già come vuoto, e il pallino veniva letto
-                         a voce dagli screen reader riga per riga. */
-                      <span className="sr-only">nessun corso</span>
-                    )}
-                  </td>
-                ))}
               </tr>
-            ))}
-          </tbody>
+              {righeFascia.map((row) => (
+                <tr
+                  key={`${row.start}-${row.end}`}
+                  className="border-b border-line"
+                >
+                  <th
+                    scope="row"
+                    className="whitespace-nowrap py-3 pr-4 align-middle text-left font-normal"
+                  >
+                    <span className="block text-sm font-medium tabular-nums text-primary">
+                      {row.start}
+                    </span>
+                    {row.end && (
+                      <span className="block text-xs tabular-nums text-muted">
+                        → {row.end}
+                      </span>
+                    )}
+                  </th>
+                  {giorniPieni.map(({ giorno, i }) => {
+                    const course = row.courses[i];
+                    return (
+                      <td key={giorno} className="px-1.5 py-2 align-middle">
+                        {course ? (
+                          <Corso
+                            nome={course}
+                            famiglia={famigliaDi(course)}
+                            spento={!nelFiltro(course)}
+                          />
+                        ) : (
+                          /* Niente pallino al posto della cella vuota: il vuoto
+                             si legge già come vuoto, e il pallino veniva letto
+                             a voce dagli screen reader riga per riga. */
+                          <span className="sr-only">nessun corso</span>
+                        )}
+                      </td>
+                    );
+                  })}
+                </tr>
+              ))}
+            </tbody>
+          ))}
         </table>
+        {notaVuoti}
       </div>
     </div>
   );

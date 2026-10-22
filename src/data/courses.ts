@@ -1,6 +1,9 @@
+import { getTeamMember } from "./team";
+
 export type ScheduleRow = {
   start: string;
-  end: string;
+  /** Facoltativo: dove la durata non è nota si stampa solo l'inizio. */
+  end?: string;
   /** Un corso per giorno, da lunedì a domenica. `null` = nessun corso. */
   courses: (string | null)[];
 };
@@ -15,7 +18,10 @@ export const scheduleDays = [
   "Dom",
 ] as const;
 
-/** Stagione 2025/2026: autunno, inverno, primavera. */
+/**
+ * Stagione 2026/2027: autunno, inverno, primavera. Dal poster "Orario
+ * corsi" del centro (ottobre 2026).
+ */
 export const schedule: ScheduleRow[] = [
   {
     start: "08:40",
@@ -25,20 +31,38 @@ export const schedule: ScheduleRow[] = [
       null,
       "Full Body Workout",
       null,
-      "Core Stability & Upper Body",
+      null,
       null,
       null,
     ],
   },
   {
-    start: "13:10",
+    start: "08:45",
+    end: "09:30",
+    courses: [null, null, null, null, "Core in Movimento", null, null],
+  },
+  {
+    start: "13:15",
     end: "14:00",
-    courses: [null, "Fit for Golf", null, "Fit for Golf", null, null, null],
+    courses: [
+      null,
+      "Fit for Golf & Core",
+      null,
+      "Fit for Golf & Mobility",
+      null,
+      null,
+      null,
+    ],
+  },
+  {
+    start: "16:20",
+    end: "17:10",
+    courses: [null, "Pilates Matwork", null, "Pilates Matwork", null, null, null],
   },
   {
     start: "17:30",
-    end: "18:30",
-    courses: [null, "Pilates", null, "Pilates", null, null, null],
+    end: "18:20",
+    courses: [null, "Pilates Matwork", null, "Pilates Matwork", null, null, null],
   },
   {
     start: "18:15",
@@ -74,9 +98,85 @@ export const schedule: ScheduleRow[] = [
   {
     start: "20:10",
     end: "21:00",
-    courses: [null, "Pilates", null, "Pilates", null, null, null],
+    courses: [null, "Pilates Matwork", null, "Pilates Matwork", null, null, null],
   },
 ];
+
+/* ============================================================
+   CHI TIENE I CORSI
+   Slug del team, non nomi: il nome si legge da team.ts, così una
+   persona rinominata o tolta si corregge in un posto. Vale per nome
+   del corso: oggi nessun corso cambia istruttore da un giorno
+   all'altro. Fonte: Ilaria Maso, 22/10/2026.
+   ============================================================ */
+
+export const istruttoriPerCorso: Record<string, string[]> = {
+  "Full Body Workout": ["ilaria-maso"],
+  "Core in Movimento": ["ilaria-maso"],
+  "Fit for Golf & Core": ["ilaria-maso"],
+  "Fit for Golf & Mobility": ["ilaria-maso"],
+  "Pilates Matwork": ["chiara-destro"],
+  "Hatha Yoga": ["chiara-destro"],
+  "Brucia Grassi": ["sascha-antoniutti"],
+  "Tonificazione Total Body": ["sascha-antoniutti"],
+  "Gambe Addome Glutei": ["ilaria-maso", "gloria-marchetto"],
+  "Step and Sculpt": ["anna-simone", "gloria-marchetto"],
+  "Tone up & Cardio": ["sascha-antoniutti", "anselmo-pagani"],
+};
+
+/** "Ilaria Maso e Gloria Marchetto", o `undefined` se il corso non ha istruttori noti. */
+export function istruttoriDi(corso: string): string | undefined {
+  const nomi = (istruttoriPerCorso[corso] ?? [])
+    .map((slug) => getTeamMember(slug)?.name)
+    .filter((n): n is string => Boolean(n));
+  if (nomi.length === 0) return undefined;
+  return nomi.length === 1
+    ? nomi[0]
+    : `${nomi.slice(0, -1).join(", ")} e ${nomi[nomi.length - 1]}`;
+}
+
+/* ============================================================
+   LO STUDIO REFORMER
+   Le lezioni sul Reformer, dal gestionale delle prenotazioni
+   (settimana 26/10–1/11/2026). Il gestionale non mostra la durata,
+   quindi qui c'è solo l'inizio. Il Matwork non sta qui: è già in
+   `schedule`, e `schedulePilates` lo riprende da lì.
+   ============================================================ */
+
+const R = "Reformer";
+const C = "Circuito Reformer";
+
+const scheduleReformer: ScheduleRow[] = [
+  { start: "08:00", courses: [null, null, C, null, null, null, null] },
+  { start: "09:00", courses: [C, C, R, C, null, null, null] },
+  { start: "10:00", courses: [R, R, C, R, C, R, null] },
+  { start: "11:00", courses: [C, C, null, C, R, R, null] },
+  { start: "12:00", courses: [R, R, R, R, C, R, null] },
+  { start: "13:10", courses: [R, null, R, null, R, null, null] },
+  { start: "14:00", courses: [C, null, R, null, null, null, null] },
+  { start: "15:00", courses: [null, null, R, null, null, null, null] },
+  { start: "17:00", courses: [C, null, null, null, null, null, null] },
+  { start: "18:00", courses: [R, null, null, null, null, null, null] },
+  { start: "18:15", courses: [null, null, R, null, null, null, null] },
+  { start: "19:15", courses: [null, null, C, null, null, null, null] },
+];
+
+/** I corsi di Pilates nella sala corsi: il Matwork. */
+const corsiPilatesSala = ["Pilates Matwork"];
+
+/**
+ * Il calendario della pagina Pilates: Reformer più Matwork, fusi per
+ * orario. Due calendari sorgente e una vista sola, così il Matwork
+ * resta scritto in un posto.
+ */
+export const schedulePilates: ScheduleRow[] = schedule
+  .map((r) => ({
+    ...r,
+    courses: r.courses.map((c) => (c && corsiPilatesSala.includes(c) ? c : null)),
+  }))
+  .filter((r) => r.courses.some(Boolean))
+  .concat(scheduleReformer)
+  .sort((a, b) => a.start.localeCompare(b.start));
 
 /* ============================================================
    LE FAMIGLIE DI CORSI
@@ -90,7 +190,13 @@ export const schedule: ScheduleRow[] = [
    componente non conosce nessun colore, applica un attributo.
    ============================================================ */
 
-export type Famiglia = "forza" | "cardio" | "corpo-mente" | "golf";
+export type Famiglia =
+  | "forza"
+  | "cardio"
+  | "corpo-mente"
+  | "golf"
+  | "reformer"
+  | "circuito-reformer";
 
 export const famiglie: Record<Famiglia, { label: string; descrizione: string }> = {
   forza: {
@@ -109,6 +215,14 @@ export const famiglie: Record<Famiglia, { label: string; descrizione: string }> 
     label: "Golf",
     descrizione: "Preparazione specifica per il gesto del golf.",
   },
+  reformer: {
+    label: "Reformer · mini gruppi da 3",
+    descrizione: "Lezione sul Reformer, in mini gruppi da 3 persone.",
+  },
+  "circuito-reformer": {
+    label: "Circuito Reformer",
+    descrizione: "Il Reformer in circuito, con un gruppo più ampio.",
+  },
 };
 
 /**
@@ -119,15 +233,18 @@ export const famiglie: Record<Famiglia, { label: string; descrizione: string }> 
  */
 export const famigliaPerCorso: Record<string, Famiglia> = {
   "Full Body Workout": "forza",
-  "Core Stability & Upper Body": "forza",
+  "Core in Movimento": "corpo-mente",
   "Tonificazione Total Body": "forza",
   "Gambe Addome Glutei": "forza",
   "Brucia Grassi": "cardio",
   "Step and Sculpt": "cardio",
   "Tone up & Cardio": "cardio",
-  Pilates: "corpo-mente",
+  "Pilates Matwork": "corpo-mente",
+  Reformer: "reformer",
+  "Circuito Reformer": "circuito-reformer",
   "Hatha Yoga": "corpo-mente",
-  "Fit for Golf": "golf",
+  "Fit for Golf & Core": "golf",
+  "Fit for Golf & Mobility": "golf",
 };
 
 export function famigliaDi(corso: string): Famiglia | undefined {
@@ -159,7 +276,29 @@ export function famigliePresenti(
   );
 }
 
-export type Lezione = { start: string; end: string; corso: string };
+/* ============================================================
+   LE FASCE DELLA GIORNATA
+   Le righe del calendario sono sette orari, due dei quali si
+   accavallano (17:30 e 18:15): in fila senza stacchi sembrano una
+   sequenza continua. La fascia dà il primo livello di lettura — "la
+   sera cosa c'è?" — e separa i buchi veri della giornata.
+   ============================================================ */
+
+export type Fascia = "mattina" | "pomeriggio" | "sera";
+
+export const fasce: Record<Fascia, string> = {
+  mattina: "Mattina",
+  pomeriggio: "Pomeriggio",
+  sera: "Sera",
+};
+
+export function fasciaDi(start: string): Fascia {
+  if (start < "13:00") return "mattina";
+  if (start < "17:00") return "pomeriggio";
+  return "sera";
+}
+
+export type Lezione = { start: string; end: string | undefined; corso: string };
 
 /**
  * Il calendario girato per giorno. La griglia settimanale funziona da
@@ -169,10 +308,11 @@ export type Lezione = { start: string; end: string; corso: string };
  */
 export function calendarioPerGiorno(
   soloCorsi?: readonly string[],
+  calendario: ScheduleRow[] = schedule,
 ): { giorno: string; lezioni: Lezione[] }[] {
   return scheduleDays.map((giorno, i) => ({
     giorno,
-    lezioni: schedule
+    lezioni: calendario
       .map((r) => ({ start: r.start, end: r.end, corso: r.courses[i] }))
       .filter((l): l is Lezione => {
         if (l.corso === null) return false;

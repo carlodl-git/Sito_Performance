@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { PageHero } from "@/components/ui/PageHero";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { CourseTimetable } from "@/components/ui/CourseTimetable";
+import { schedulePilates } from "@/data/courses";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { areaMeta } from "@/data/areas";
 import { contatti } from "@/data/contatti";
@@ -110,6 +111,33 @@ export default function StudioPilatesPage() {
         </div>
       </section>
 
+      {/* ============================================================
+          IL PILATES A CALENDARIO
+          Reformer e Circuito Reformer dallo studio, Matwork dalla sala
+          corsi: un calendario solo, perché chi cerca "Pilates" non sa
+          (e non deve sapere) in quale sala si fa. I dati sono in
+          data/courses.ts, `schedulePilates`.
+
+          Subito dopo il manifesto: chi arriva qui vuole sapere prima di
+          tutto quando può venire, il metodo lo legge dopo.
+          ============================================================ */}
+      <section id="orario" className="section-padding scroll-mt-24 bg-area-tint">
+        <div className="container-narrow">
+          <SectionHeading
+            eyebrow="Calendario"
+            title="Orario delle lezioni"
+            intro="Stagione 2026/2027: Reformer in mini gruppi da 3 persone, Circuito Reformer e Pilates Matwork. Individuale e duetto si concordano volta per volta, sull'agenda dell'istruttrice."
+          />
+          <div className="mt-12">
+            <CourseTimetable calendario={schedulePilates} />
+          </div>
+          <p className="mt-8 text-sm text-muted">
+            Solo su prenotazione. Per un individuale o un duetto, scrivici su
+            WhatsApp e troviamo l&apos;orario.
+          </p>
+        </div>
+      </section>
+
       <section className="relative h-[45vh] min-h-[320px] w-full overflow-hidden sm:h-[60vh]">
         <Image
           src="/images/yoga-esterno.jpg"
@@ -165,31 +193,6 @@ export default function StudioPilatesPage() {
             <a href={`tel:${contatti.telefono}`} className="link-area">
               {contatti.telefonoLeggibile}
             </a>
-          </p>
-        </div>
-      </section>
-
-      {/* ============================================================
-          IL PILATES A CALENDARIO
-          Solo le lezioni di gruppo: sono le uniche con un orario fisso,
-          e sono quelle che stanno nel calendario del centro. Individuale
-          e duetto si concordano, quindi una griglia non li
-          rappresenterebbe — dirlo è più utile che lasciare intendere che
-          esista un orario anche per loro.
-          ============================================================ */}
-      <section id="orario" className="section-padding scroll-mt-24">
-        <div className="container-narrow">
-          <SectionHeading
-            eyebrow="Calendario"
-            title="Le lezioni di gruppo"
-            intro="Stagione 2025/2026. Il gruppo è l'unico formato con un orario fisso: individuale e duetto si concordano volta per volta, sull'agenda dell'istruttrice."
-          />
-          <div className="mt-12">
-            <CourseTimetable soloCorsi={["Pilates"]} />
-          </div>
-          <p className="mt-8 text-sm text-muted">
-            Solo su prenotazione. Per un individuale o un duetto, scrivici su
-            WhatsApp e troviamo l&apos;orario.
           </p>
         </div>
       </section>

@@ -15,7 +15,7 @@ const meta = areaMeta.palestra;
 export const metadata: Metadata = {
   title: "Palestra e corsi a Padova (Selvazzano)",
   description:
-    "Palestra al Golf Club della Montecchia: corsi di gruppo, personal training, functional, yoga. Orario 2025/26, istruttori qualificati, su prenotazione.",
+    "Palestra al Golf Club della Montecchia: corsi di gruppo, personal training, functional, yoga. Orario 2026/27, istruttori qualificati, su prenotazione.",
   alternates: {
     canonical: "https://www.montecchiaperformancecenter.it/palestra",
   },
@@ -157,9 +157,37 @@ export default function PalestraPage() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
 
-          {/* Gli spazi */}
-          <div className="mt-20 grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
+      {/* Orario: subito dopo i tre modi, perché il primo dice "segui il
+          calendario dei corsi" e chi legge lo cerca lì. */}
+      <section id="orario" className="section-padding scroll-mt-24 bg-area-tint">
+        <div className="container-narrow">
+          <SectionHeading
+            eyebrow="Calendario"
+            title="Orario dei corsi"
+            intro="Stagione 2026/2027, autunno, inverno e primavera. In ogni corso c'è il nome di chi lo tiene."
+          />
+          <div className="mt-12">
+            <CourseTimetable />
+          </div>
+          <div className="mt-8 flex flex-col gap-1">
+            <p className="text-sm text-muted">
+              Corsi <span className="text-ink">solo su prenotazione</span>:
+              WhatsApp {contatti.telefonoLeggibile}.
+            </p>
+            <p className="text-sm text-muted">
+              AcquaGym attiva solo nei mesi estivi (giugno, luglio, agosto).
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Gli spazi */}
+      <section className="section-padding">
+        <div className="container-narrow">
+          <div className="grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
             <div>
               <p className="eyebrow">Gli spazi</p>
               <h3 className="heading-sub mt-4">Due sale, più lo studio</h3>
@@ -269,32 +297,10 @@ export default function PalestraPage() {
         </div>
       </section>
 
-      {/* Orario */}
-      <section id="orario" className="section-padding scroll-mt-24">
-        <div className="container-narrow">
-          <SectionHeading
-            eyebrow="Calendario"
-            title="Orario dei corsi"
-            intro="Stagione 2025/2026, da settembre a giugno. Il venerdì mattina si inizia alle 08:45."
-          />
-          <div className="mt-12">
-            <CourseTimetable />
-          </div>
-          <div className="mt-8 flex flex-col gap-1">
-            <p className="text-sm text-muted">
-              Corsi <span className="text-ink">solo su prenotazione</span>:
-              WhatsApp {contatti.telefonoLeggibile}.
-            </p>
-            <p className="text-sm text-muted">
-              AcquaGym attiva solo nei mesi estivi (giugno, luglio, agosto).
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Altre attività dell'area */}
+      {/* Altre attività dell'area. Fondo chiaro: ora viene subito dopo i
+          corsi, che sono su tinta. */}
       {altreAttivita.length > 0 && (
-        <section className="section-padding bg-area-tint">
+        <section className="section-padding">
           <div className="container-narrow">
             <SectionHeading
               eyebrow="Oltre ai corsi"

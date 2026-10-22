@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getTeamMember, getAllTeamSlugs, team } from "@/data/team";
@@ -96,14 +97,30 @@ export default async function TeamMemberPage({ params }: Props) {
               </div>
             </div>
             <aside>
+              {member.photo && (
+                <div className="relative mb-6 aspect-[4/5] w-full overflow-hidden bg-paper-alt">
+                  <Image
+                    src={member.photo}
+                    alt={`${member.name}, ${member.role}`}
+                    fill
+                    priority
+                    className="object-cover object-[center_20%]"
+                    sizes="(max-width: 1024px) 100vw, 33vw"
+                  />
+                </div>
+              )}
               <div className="border border-line bg-white p-6">
                 <div className="flex items-center gap-4">
-                  <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-primary/8 font-display text-primary text-2xl">
-                    {member.name
-                      .split(" ")
-                      .map((n) => n[0])
-                      .join("")}
-                  </div>
+                  {/* Le iniziali solo se manca la foto: con il ritratto
+                      sopra sarebbero un doppione. */}
+                  {!member.photo && (
+                    <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-primary/8 font-display text-primary text-2xl">
+                      {member.name
+                        .split(" ")
+                        .map((n) => n[0])
+                        .join("")}
+                    </div>
+                  )}
                   <div>
                     <p className="font-display text-lg font-normal text-primary">
                       {member.name}

@@ -13,17 +13,21 @@ function initials(name: string) {
 /**
  * Scheda persona, usata da /team e dalle sezioni team delle aree.
  *
- * Senza foto non riserva lo spazio del ritratto: tredici riquadri vuoti
- * pesano più di tredici righe pulite. Quando le foto arriveranno basterà
- * passare `photo` e la scheda diventa un ritratto verticale.
+ * La foto viene da `member.photo` (team.ts). Senza foto non riserva lo
+ * spazio del ritratto: un riquadro vuoto pesa più di una riga pulita.
  */
 export function PersonCard({
   member,
-  photo,
 }: {
-  member: Pick<TeamMember, "slug" | "name" | "role" | "shortDescription">;
-  photo?: { src: string; alt: string };
+  member: Pick<
+    TeamMember,
+    "slug" | "name" | "role" | "shortDescription" | "photo"
+  >;
 }) {
+  const photo = member.photo
+    ? { src: member.photo, alt: `${member.name}, ${member.role}` }
+    : undefined;
+
   return (
     <Link
       href={`/team/${member.slug}`}
@@ -35,7 +39,9 @@ export function PersonCard({
             src={photo.src}
             alt={photo.alt}
             fill
-            className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+            // Ritratti in piedi: il centro in alto tiene il viso nel
+            // riquadro anche quando la foto è più alta del 4:5.
+            className="object-cover object-[center_20%] transition-transform duration-500 group-hover:scale-[1.03]"
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
           />
         </div>

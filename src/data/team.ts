@@ -18,42 +18,62 @@ export type TeamMember = {
   category: TeamCategory;
   /** Aree in cui compare. Se assente, si deduce dalla categoria. */
   areas?: Area[];
+  /** Ritratto verticale in /public. Se assente, la scheda mostra le iniziali. */
+  photo?: string;
   shortDescription: string;
   bio: string[];
   credentials?: string[];
 };
 
+/*
+ * Biografie e foto riprese dal vecchio sito WordPress
+ * (montecchiaperformancecenter.it/team, ottobre 2026), riscritte in
+ * terza persona e accorciate. Lasciati fuori di proposito: telefoni ed
+ * email personali, date di nascita, i curriculum per esteso.
+ */
 export const team: TeamMember[] = [
-  // ============== CENTRO ==============
+  // ============== PALESTRA & CORSI ==============
   {
     slug: "ilaria-maso",
     name: "Ilaria Maso",
-    role: "Responsabile Centro",
-    category: "Centro",
+    role: "Accoglienza e Personal Trainer",
+    category: "Palestra & Corsi",
+    photo: "/images/team/ilaria-maso.jpg",
     shortDescription:
-      "Gestione e coordinamento del Montecchia Performance Center. Punto di riferimento per accoglienza, organizzazione e supporto a clienti e professionisti.",
+      "Ex ballerina di danza classica, lavora sulla postura: respirazione diaframmatica, muscolatura profonda, colonna vertebrale. È anche il primo volto che trovi all'accoglienza.",
     bio: [
-      "Ilaria è responsabile del coordinamento operativo del Montecchia Performance Center. Si occupa di accoglienza, gestione delle prenotazioni e relazioni con clienti e professionisti che operano nella struttura.",
-      "Punto di riferimento quotidiano per chiunque entri in palestra, garantisce che ogni esperienza in struttura sia organizzata, cordiale e professionale.",
+      "Ex ballerina di danza classica, Ilaria ha fatto dello sport e del fitness il suo lavoro. Per lei tutto parte da una postura sana: dai piedi alla testa, passando per la riattivazione della muscolatura profonda e la respirazione diaframmatica.",
+      "Nelle sue lezioni l'obiettivo è ripristinare il giusto assetto della colonna vertebrale e lavorare su coordinazione e flessibilità, con un percorso graduale di esercizi che porta alla tonificazione. Al Performance Center segue anche l'accoglienza.",
+    ],
+    credentials: [
+      "Istruttrice Postural Pilates",
+      "Istruttrice di aerobica e tonificazione",
+      "Istruttrice e presenter Fit Boxe",
+      "Istruttrice certificata Thai Boxe",
+      "Formazione Walking Program®",
+      "Certificazione Pole Dance",
     ],
   },
-
-  // ============== FITNESS & TRAINING ==============
   {
     slug: "anna-simone",
     name: "Anna Simone",
-    role: "Personal Trainer & Istruttrice Functional",
+    role: "Personal Trainer",
     category: "Palestra & Corsi",
+    photo: "/images/team/anna-simone.jpg",
     shortDescription:
-      "Specializzata in Functional Training, Acquagym e Personal Training. Laureata in Scienze Motorie e Tecniche Sportive.",
+      "Laureata in Scienze Motorie a Padova e in Tecniche Sportive a Urbino. Tonificazione, functional training, acquagym e personal training.",
     bio: [
-      "Anna è personal trainer e istruttrice di Functional Training presso il Montecchia Performance Center. Si occupa di programmazione individuale, allenamento funzionale e attività in acqua.",
-      "Laureata in Scienze Motorie all'Università di Padova e in Tecniche Sportive all'Università di Urbino. La doppia formazione le permette di lavorare con un approccio scientifico applicato alla performance e al benessere.",
+      "Dopo la laurea in Scienze Motorie all'Università di Padova, Anna ha conseguito la laurea specialistica a indirizzo Tecnico Sportivo all'Università di Urbino.",
+      "Ha lavorato come assistente bagnanti, insegnante di aerobica e fitness e istruttrice di sala pesi. A Sydney è stata personal trainer all'aria aperta e insegnante di educazione fisica nelle scuole elementari. Al Montecchia Performance Center è trainer di tonificazione e tiene Step and Sculpt.",
     ],
     credentials: [
       "Laurea in Scienze Motorie, Università di Padova",
-      "Laurea in Tecniche Sportive, Università di Urbino",
-      "Certificata Kardio-Kombat, aerobica, step e toning",
+      "Laurea specialistica Tecnico Sportiva, Università di Urbino",
+      "Istruttrice Kardio-Kombat, 1° livello (FIF)",
+      "Istruttrice fitness 1° livello: aerobica, step, tonificazione",
+      "Istruttrice Acquagym, 1° livello",
+      "Brevetto di assistente bagnanti",
+      "Italiano, inglese e spagnolo",
     ],
   },
   {
@@ -61,126 +81,194 @@ export const team: TeamMember[] = [
     name: "Sascha Antoniutti",
     role: "Master Trainer & Personal Trainer",
     category: "Palestra & Corsi",
+    photo: "/images/team/sascha-antoniutti.jpg",
     shortDescription:
-      "CEO Sensus Club, International Master Trainer Pilates e Reaxing. Specializzato in functional training, TRX e Pilates.",
+      "Laurea magistrale in Scienze Motorie, personal trainer dal 1998. Master Trainer Walking Program®, istruttore Gyrokinesis® e Pancafit®.",
     bio: [
-      "Sascha è International Master Trainer e CEO di Sensus Club. Specializzato in Functional Training, TRX, Pilates, rieducazione funzionale e attività acquatiche, lavora con clienti privati e team agonistici.",
-      "Ha conseguito un dottorato in Scienze Motorie e collabora come formatore per istruttori e personal trainer. Al Performance Center segue programmi su misura con un approccio integrato allo sviluppo della forza, della mobilità e del controllo motorio.",
+      "Laureato in Scienze Motorie a indirizzo preventivo alla Facoltà di Medicina e Chirurgia di Padova, Sascha insegna fitness e personal training dal 1998. Ha una formazione di base in osteopatia e massaggio sportivo, e ha ricoperto il ruolo di responsabile tecnico in diversi centri del Veneto.",
+      "È formatore e consulente per centri fitness. Al Performance Center tiene Brucia Grassi, Tonificazione Total Body e Tone up & Cardio.",
     ],
     credentials: [
-      "CEO Sensus Club",
-      "International Master Trainer Pilates e Reaxing",
-      "Dottorato e formazione accademica in Scienze Motorie",
+      "Laurea magistrale in Scienze Motorie, Università di Padova",
+      "Master Trainer e formatore Walking Program®",
+      "Istruttore certificato Metodo Gyrokinesis®",
+      "Istruttore metodo Pancafit®",
+      "Istruttore step, aerobica, tonificazione e spinning",
+      "Istruttore e presenter Fit Boxe",
     ],
   },
+  {
+    slug: "anselmo-pagani",
+    name: "Anselmo Pagani",
+    role: "Personal Trainer e Preparatore Atletico",
+    category: "Palestra & Corsi",
+    photo: "/images/team/anselmo-pagani.jpg",
+    shortDescription:
+      "Laurea magistrale in Scienze Motorie preventive e adattate, dottorando in neuroscienze. Allenamento funzionale, corsi di gruppo e preparazione atletica.",
+    bio: [
+      "Laureato in Scienze e Tecniche dell'attività motoria preventiva e adattata, Anselmo lavora da molti anni nel fitness tra corsi di gruppo, personal training e preparazione atletica. Si è specializzato nell'allenamento funzionale: cura gli schemi motori e lavora su forza, mobilità e flessibilità con percorsi costruiti sulla persona.",
+      "Sta svolgendo un dottorato in Translational Neuroscience and Neurotechnology, con una ricerca sul drenaggio cerebrale in assenza di gravità che lo porta a collaborare con agenzie spaziali. In palestra porta lo stesso metodo: attenzione al dettaglio e decisioni basate su dati e letteratura.",
+    ],
+    credentials: [
+      "Laurea magistrale in Scienze e Tecniche dell'attività motoria preventiva e adattata",
+      "Dottorando in Translational Neuroscience and Neurotechnology",
+      "Allenamento funzionale, preparazione atletica, personal training",
+    ],
+  },
+  {
+    slug: "francesco-cafa",
+    name: "Francesco Cafà",
+    role: "Preparatore Atletico",
+    category: "Palestra & Corsi",
+    // Prepara soprattutto golfisti: compare anche nel Golf Indoor.
+    areas: ["palestra", "golf"],
+    photo: "/images/team/francesco-cafa.jpg",
+    shortDescription:
+      "Preparatore atletico, laurea triennale e magistrale a indirizzo preventivo a Padova. Preparazione su misura per golfisti di ogni livello.",
+    bio: [
+      "Preparatore atletico, Francesco ha conseguito la laurea triennale e magistrale a indirizzo preventivo all'Università di Padova.",
+      "La sua passione per il golf si estende alla preparazione fisica per questo sport: segue programmi su misura per golfisti di tutti i livelli, dai principianti ai professionisti, per sviluppare la forza, la flessibilità e le capacità che servono a migliorare il gioco.",
+    ],
+    credentials: [
+      "Laurea triennale e magistrale, indirizzo preventivo, Università di Padova",
+      "Preparazione atletica per il golf",
+    ],
+  },
+  {
+    slug: "gloria-marchetto",
+    name: "Gloria Marchetto",
+    role: "Istruttrice corsi di gruppo",
+    category: "Palestra & Corsi",
+    // TODO BIO: ruolo, formazione e foto da chiedere al centro.
+    shortDescription:
+      "Istruttrice dei corsi di gruppo del Montecchia Performance Center: Step and Sculpt e Gambe Addome Glutei.",
+    bio: [
+      "Gloria tiene i corsi di gruppo del Montecchia Performance Center, insieme ad Anna Simone e Ilaria Maso: Step and Sculpt il martedì e il giovedì sera, Gambe Addome Glutei il venerdì sera.",
+    ],
+  },
+
+  // ============== STUDIO PILATES ==============
   {
     slug: "chiara-destro",
     name: "Chiara Destro",
     role: "Istruttrice Pilates & Yoga",
     category: "Studio Pilates",
-    // Tiene lo yoga in palestra e il Reformer in studio: compare in entrambe.
+    // Tiene lo yoga in palestra e il Pilates in studio: compare in entrambe.
     areas: ["pilates", "palestra"],
+    photo: "/images/team/chiara-destro.jpg",
     shortDescription:
-      "Istruttrice certificata Polestar-Pilates Matwork e HAMSA Hatha Yoga. Background nella danza e nel Sensitive Dance.",
+      "Certificata Polestar-Pilates Matwork e insegnante di Hatha Yoga HAMSA. Viene dalla danza: unisce precisione del movimento e ascolto del corpo.",
     bio: [
-      "Chiara conduce le sessioni di Pilates e Yoga al Montecchia Performance Center. Il suo approccio unisce la precisione del movimento, eredità della sua formazione Polestar-Pilates Matwork, alla consapevolezza del corpo coltivata nella tradizione HAMSA Hatha Yoga.",
-      "Il suo background include studi nella danza e nel Sensitive Dance con il maestro francese Claude Coldy, esperienza che porta nelle sue lezioni come attenzione al respiro, alla qualità del gesto e alla relazione tra corpo e spazio.",
+      "Padovana, Chiara si avvicina alla danza a 13 anni e a 20 entra nella compagnia di danza verticale Proteo Urban Mover. Nel 2007 segue il workshop di Danza Sensibile di Claude Coldy, maestro francese che attraverso uno studio dettagliato del corpo propone un nuovo approccio al movimento.",
+      "Nelle sue classi unisce la precisione del movimento e l'ascolto delle asana in un gesto fluido, come una danza: un metodo dinamico e creativo, in cui il movimento diventa un modo per far circolare l'energia e vivere con più leggerezza.",
     ],
     credentials: [
-      "Polestar-Pilates Matwork certified",
-      "HAMSA Hatha Yoga certified",
-      "Sensitive Dance, formazione con Claude Coldy",
+      "Polestar-Pilates Matwork",
+      "Insegnante di Hatha Yoga HAMSA",
+      "Danza Sensibile, workshop con Claude Coldy (2007)",
     ],
   },
 
-  // ============== GOLF LAB ==============
+  // ============== GOLF INDOOR ==============
   {
     slug: "maria-paola-casati",
     name: "Maria Paola Casati",
-    role: "Direttrice Montecchia Golf Academy",
+    role: "Golf Coach",
     category: "Golf Indoor",
+    photo: "/images/team/maria-paola-casati.jpg",
     shortDescription:
-      "Maestra Classe A PGA Italiana dal 2004. Certificata TPI Level 3 Pro e Junior Coach. Ex nazionale italiana, campionessa italiana 1994.",
+      "Maestra di classe A PGA Italiana dal 2004, ex Ladies European Tour. TPI Level 3 Pro e Junior. Campionessa italiana e oro ai Giochi del Mediterraneo.",
     bio: [
-      "Maria Paola dirige la Montecchia Golf Academy e coordina i programmi di alto livello del Performance Center. Maestra Classe A PGA Italiana dal 2004, ha alle spalle una carriera agonistica come ex nazionale italiana (1986-1998) e il titolo di campionessa italiana 1994.",
-      "Coordinatrice regionale FIG Veneto per i programmi Under 12, è certificata TPI (Titleist Performance Institute) Level 3 sia come Pro sia come Junior Coach, riconoscimenti che la collocano tra i pochi tecnici italiani con questo livello di specializzazione.",
+      "In nazionale dal 1986 al 1998, Maria Paola ha vinto il titolo italiano assoluto nel 1994, gli Internazionali d'Italia nel 1996 e due medaglie d'oro ai Giochi del Mediterraneo del 1997. Nel 1999 passa al professionismo conquistando la carta per il Ladies European Tour.",
+      "Laureata in Giurisprudenza, dal 2004 è maestra di classe A della PGA Italiana. Dal 2007 segue i programmi del Titleist Performance Institute e dal 2009 è responsabile per il Veneto dei programmi Under 12 della Federazione Italiana Golf. Ha portato a Montecchia seminari di Sean Foley, Craig Davies, Pia Nilsson e Lynn Marriott, e con la Montecchia Golf Academy ha vinto nel 2015 il Seminatore d'Oro del CONI per l'attività giovanile.",
     ],
     credentials: [
-      "Maestra Classe A PGA Italiana (dal 2004)",
-      "TPI Level 3 Pro & Junior Coach certified",
-      "Coordinatrice regionale FIG Veneto programmi Under 12",
-      "Ex nazionale italiana (1986-1998), campionessa italiana 1994",
+      "Maestra di classe A, PGA Italiana (dal 2004)",
+      "TPI Level 3 Pro e Level 3 Junior",
+      "Trackman Level 2",
+      "SAM PuttLab Level 1",
+      "Kwon's Golf Biomechanics Level 1",
+      "U.S. Kids National Coach",
+      "Bioswing Dynamics Level 1, S2M, Depth System Level 1",
     ],
   },
   {
     slug: "massimo-de-vidal",
     name: "Massimo De Vidal",
-    role: "Maestro di Golf PGA",
+    role: "Golf Coach",
     category: "Golf Indoor",
+    photo: "/images/team/massimo-de-vidal.jpg",
     shortDescription:
-      "Maestro Classe A PGA Italiana. Ex giocatore Alps Tour ed European Challenge Tour. Coach alla Montecchia Golf Academy dal 2006.",
+      "Maestro di classe A PGA Italiana, ex Alps Tour ed European Challenge Tour. Coach alla Montecchia Golf Academy dal 2006.",
     bio: [
-      "Massimo è Maestro Classe A della PGA Italiana e coach storico della Montecchia Golf Academy, con cui collabora dal 2006. La sua esperienza agonistica include la partecipazione all'Alps Tour e all'European Challenge Tour tra il 2002 e il 2006.",
-      "Lavora con tecnologie di analisi avanzata: SMART2MOVE per la pressione plantare, Trackman per i dati di lancio, Sam Puttlab per il putting e K-Vest per l'analisi 3D del corpo. Approccio data-driven applicato all'insegnamento.",
+      "Professionista dal 2001, anno in cui vince la Preselezione Nazionale, Massimo frequenta la Scuola Nazionale di Golf e diventa maestro di classe A della PGA Italiana.",
+      "Dal 2002 al 2006 gioca sull'Alps Tour e sull'European Challenge Tour. Dal 2006 è coach alla Montecchia Golf Academy. Insegna in italiano e in inglese.",
     ],
     credentials: [
-      "Maestro Classe A, PGA Italiana",
-      "Ex giocatore Alps Tour & European Challenge Tour (2002-2006)",
-      "Coach Montecchia Golf Academy dal 2006",
-      "Tecnologie: SMART2MOVE, Trackman, Sam Puttlab, K-Vest",
-    ],
-  },
-  {
-    slug: "germana-zanardi",
-    name: "Germana Zanardi",
-    role: "Maestra di Golf",
-    category: "Golf Indoor",
-    shortDescription:
-      "Maestra alla Montecchia Golf Academy dal 2017. Certificata TPI Level 1 e Trackman Level 1-2. Ex nazionale italiana, 4 titoli italiani.",
-    bio: [
-      "Germana è maestra alla Montecchia Golf Academy dal 2017. La sua carriera agonistica come ex nazionale italiana (1988-1995) include 4 titoli italiani, un bagaglio che porta nel suo lavoro come tecnica.",
-      "Ha completato il Diploma in Comunicazione d'Impresa e il Master in Relazioni Pubbliche presso IULM. Doppia formazione, sportiva e comunicativa, che si traduce in un metodo di insegnamento empatico e strutturato.",
-    ],
-    credentials: [
-      "Maestra Montecchia Golf Academy dal 2017",
-      "TPI Level 1 certified",
-      "Trackman Level 1 & 2",
-      "Ex nazionale italiana (1988-1995), 4 titoli italiani",
-      "Diploma Comunicazione d'Impresa & Master Relazioni Pubbliche (IULM)",
-    ],
-  },
-  {
-    slug: "gionatan-baglioni",
-    name: "Gionatan Baglioni",
-    role: "Maestro di Golf",
-    category: "Golf Indoor",
-    shortDescription:
-      "Maestro iscritto al registro FIG. Coach Team Advisor Montecchia Golf Academy. Coaching giovanile e sviluppo agonistico.",
-    bio: [
-      "Gionatan è Maestro (MA) iscritto al registro FIG e Coach Team Advisor della Montecchia Golf Academy. Il suo focus principale è il coaching giovanile e lo sviluppo agonistico nel territorio del Veneto.",
-      "Lavora con i giovani golfisti seguendone il percorso tecnico, fisico e mentale, accompagnandoli dall'avvicinamento allo sport fino ai programmi di alto livello.",
-    ],
-    credentials: [
-      "Maestro (MA), Registro FIG",
-      "Coach Team Advisor Montecchia Golf Academy",
+      "Maestro di classe A, PGA Italiana",
+      "Trackman Level 1, TPI Level 1",
+      "Kwon's Golf Biomechanics Level 1",
+      "U.S. Kids Coach, Positive Coaching Alliance",
+      "Golfsmith club maker",
     ],
   },
   {
     slug: "luca-pannone",
     name: "Luca Pannone",
-    role: "Maestro di Golf PGA",
+    role: "Golf Coach",
     category: "Golf Indoor",
+    photo: "/images/team/luca-pannone.jpg",
     shortDescription:
-      "Membro FIG & PGAI, Certified Golf Professional dal 2014. Specializzato in biomeccanica del golf con tecnologie avanzate.",
+      "Maestro FIG e PGAI dal 2014, a Montecchia dal 2015. Biomeccanica del golf: Trackman Level 2, Dr. Kwon, Swing Catalyst, K-Vest.",
     bio: [
-      "Luca è Certified Golf Professional dal 2014, membro FIG e PGAI. La sua specializzazione è la biomeccanica del golf, con un approccio scientifico all'analisi del movimento.",
-      "Le sue certificazioni avanzate includono Trackman Level 1-2, CAPTO Level 1-2, SwingCatalyst, K-Vest, FlightScope e U.S. Kids Golf: un set di strumenti che gli permette di lavorare a 360° con golfisti di ogni livello, dai principianti agli atleti agonisti. Bilingue italiano/inglese.",
+      "Membro FIG e PGAI, Luca si forma alla Scuola Nazionale Professionisti e diventa maestro nel 2014. Dal 2015 insegna al Golf della Montecchia, dopo le esperienze a Salsomaggiore Golf & Thermae e con U.S. Kids Golf Italy.",
+      "Lavora sulla biomeccanica del golf con un approccio basato sui dati, aggiornato con seminari in Italia, Europa e Stati Uniti. Insegna in italiano e in inglese.",
     ],
     credentials: [
-      "Certified Golf Professional (PGAI) dal 2014",
-      "Trackman Level 1-2, CAPTO Level 1-2",
-      "SwingCatalyst, K-Vest, FlightScope, U.S. Kids Golf",
-      "Bilingue italiano/inglese",
+      "Trackman Certified Professional Level 2",
+      "Dr. Kwon's Golf Biomechanics Level 1",
+      "Swing Catalyst Level 1, K-Vest Level 1",
+      "SAM PuttLab Level 1, FlightScope",
+      "SNAG Golf, PCA, U.S. Kids Golf Coach",
+    ],
+  },
+  {
+    slug: "germana-zanardi",
+    name: "Germana Zanardi",
+    role: "Golf Coach",
+    category: "Golf Indoor",
+    photo: "/images/team/germana-zanardi.jpg",
+    shortDescription:
+      "Ex nazionale, campionessa italiana assoluta 1992. Professionista dal 1999, alla Montecchia Golf Academy dal 2017. TPI Level 1, Trackman Level 1-2.",
+    bio: [
+      "In nazionale dal 1988 al 1995, Germana ha vinto il Campionato Italiano assoluto nel 1992 e due titoli italiani a squadre, ed è stata prima tra le dilettanti all'Italian Open del 1992.",
+      "Professionista dal 1999, ha insegnato alla Roma Golf Academy, al Golf Argentario e al Golf Varese, e si è formata anche alla Leadbetter Golf Academy. Dal 2017 è alla Montecchia Golf Academy. Ha un diploma in comunicazione d'impresa e un master IULM in relazioni pubbliche.",
+    ],
+    credentials: [
+      "TPI Level 1",
+      "Trackman Level 1-2",
+      "Ex nazionale italiana (1988-1995)",
+      "Executive Master in Relazioni Pubbliche, IULM",
+    ],
+  },
+  {
+    slug: "gionatan-baglioni",
+    name: "Gionatan Baglioni",
+    role: "Golf Coach",
+    category: "Golf Indoor",
+    photo: "/images/team/gionatan-baglioni.jpg",
+    shortDescription:
+      "PGA Professional dal 2002. Trackman, FlightScope, Dr. Kwon, BioSwing Dynamics, AimPoint. Insegna in italiano, inglese, francese e spagnolo.",
+    bio: [
+      "PGA Professional dal 2002, Gionatan lavora con una lunga serie di strumenti di analisi e metodi di insegnamento, dal lancio al putting.",
+      "Segue anche i più giovani, con le certificazioni U.S. Kids e Positive Coaching Alliance. Insegna in italiano, inglese, francese e spagnolo.",
+    ],
+    credentials: [
+      "PGA Professional dal 2002",
+      "Trackman Level 1, FlightScope",
+      "Dr. Kwon Level 1-2, BioSwing Dynamics 1-2, S2M 1-2",
+      "AimPoint Express, MDP 1-2 CMAE",
+      "U.S. Kids Coach, Positive Coaching Alliance",
     ],
   },
 
@@ -188,19 +276,21 @@ export const team: TeamMember[] = [
   {
     slug: "emanuele-veronese",
     name: "Emanuele Veronese",
-    role: "Biologo Nutrizionista",
+    role: "Biologo Nutrizionista e Farmacista",
     category: "Salute & Benessere",
+    photo: "/images/team/emanuele-veronese.jpg",
     shortDescription:
-      "Biologo Nutrizionista, anche farmacista. Vicepresidente AFEN, nutrizionista ufficiale Basket Mestre (Serie B).",
+      "Biologo nutrizionista iscritto all'Ordine e farmacista. Laurea magistrale in Scienze della Nutrizione Umana, Sport Nutrition Specialist SANIS. Triatleta.",
     bio: [
-      "Emanuele è Biologo e Nutrizionista iscritto all'Ordine Nazionale dei Biologi, oltre che farmacista. Lavora con atleti, persone attive e clienti che cercano un percorso nutrizionale strutturato.",
-      "Vicepresidente di AFEN e associato ESNS, è nutrizionista ufficiale del Basket Mestre (Serie B) ed è titolare di una parafarmacia specializzata in nutrizione sportiva. Doppia competenza, biologia e farmaceutica, applicata all'integrazione e alla performance.",
+      "Farmacista dal 2001 e biologo nutrizionista dal 2020, dopo la laurea magistrale in Scienze della Nutrizione Umana all'Università San Raffaele. Dal 2013 è titolare di una parafarmacia dedicata alla nutrizione e all'integrazione, anche sportiva.",
+      "Ha lavorato come consulente per aziende di integratori sportivi e ha insegnato nutrizione e sport all'Università Popolare di Camponogara. Dal 2019 è vicepresidente di AFEN, l'Associazione Farmacisti Esperti in Nutrizione. Pratica triathlon: ha concluso cinque Ironman 70.3.",
     ],
     credentials: [
-      "Biologo Nutrizionista, Ordine Nazionale dei Biologi",
-      "Farmacista",
-      "Vicepresidente AFEN, associato ESNS",
-      "Nutrizionista ufficiale Basket Mestre (Serie B)",
+      "Biologo, Ordine Nazionale dei Biologi (n. AA_086005)",
+      "Laurea magistrale in Scienze della Nutrizione Umana, Università San Raffaele",
+      "Laurea in Farmacia, Università di Padova",
+      "Sport Nutrition Specialist (SANIS)",
+      "Vicepresidente AFEN dal 2019",
     ],
   },
   {
@@ -208,39 +298,17 @@ export const team: TeamMember[] = [
     name: "Pietro Bernuzzi",
     role: "Osteopata",
     category: "Salute & Benessere",
+    photo: "/images/team/pietro-bernuzzi.jpg",
     shortDescription:
-      "Infermiere e Osteopata. Diploma IEMO Padova (2017). Specializzato in trattamento viscerale per lipedema e linfedema.",
+      "Osteopata e infermiere di sala operatoria all'Azienda Ospedaliera di Padova. Al Performance Center dal 2021.",
     bio: [
-      "Pietro è Infermiere e Osteopata, con diploma in osteopatia conseguito nel 2017 presso l'Istituto Europeo di Medicina Osteopatica di Padova. Collabora con il Performance Center dal 2021.",
-      "La sua specializzazione clinica è il trattamento viscerale, in particolare per pazienti con lipedema e linfedema, campo in cui l'osteopatia integrata con il movimento e l'attività fisica può portare benefici significativi.",
+      "Infermiere di sala operatoria in Urologia all'Azienda Ospedaliera di Padova dal 2010, Pietro si è diplomato in Osteopatia nel 2017 all'European Institute for Osteopathic Medicine (EIOM) di Padova. Dal 2021 collabora con il Montecchia Performance Center.",
+      "L'osteopatia lavora con il contatto manuale, sia nella valutazione sia nel trattamento, e considera il corpo un'unità in cui tutte le parti sono collegate. Si applica in ambito sportivo (infortuni e affaticamenti ricorrenti, mal di schiena, limitazioni articolari), ma anche ginecologico, pediatrico, geriatrico, viscerale e stomatognatico.",
     ],
     credentials: [
-      "Infermiere",
-      "Osteopata, Diploma IEMO Padova (2017)",
-      "Specializzazione: trattamento viscerale (lipedema, linfedema)",
+      "Diploma in Osteopatia, EIOM Padova (2017)",
+      "Infermiere, Azienda Ospedaliera di Padova",
       "Al Performance Center dal 2021",
-    ],
-  },
-  {
-    slug: "anselmo-pagani",
-    name: "Anselmo Pagani",
-    role: "Professionista",
-    category: "Salute & Benessere",
-    shortDescription:
-      "Membro del team di professionisti del Montecchia Performance Center a supporto della performance e del benessere.",
-    bio: [
-      "Anselmo è parte del team di professionisti del Montecchia Performance Center. Collabora con i trainer e gli specialisti della struttura per supportare il percorso di performance e benessere dei clienti del centro.",
-    ],
-  },
-  {
-    slug: "francesco-cafa",
-    name: "Francesco Cafa",
-    role: "Professionista",
-    category: "Salute & Benessere",
-    shortDescription:
-      "Membro del team di professionisti del Montecchia Performance Center a supporto della performance e del benessere.",
-    bio: [
-      "Francesco è parte del team di professionisti del Montecchia Performance Center. Collabora con i trainer e gli specialisti della struttura per supportare il percorso di performance e benessere dei clienti del centro.",
     ],
   },
 ];
