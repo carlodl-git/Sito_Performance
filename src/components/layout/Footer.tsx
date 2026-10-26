@@ -36,7 +36,7 @@ export function Footer({ currentArea }: { currentArea?: Area }) {
                 href={contatti.facebook}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-white/50 transition-colors hover:text-white"
+                className="-m-2 p-2 text-white/50 transition-colors hover:text-white"
                 aria-label="Facebook"
               >
                 <svg
@@ -52,7 +52,7 @@ export function Footer({ currentArea }: { currentArea?: Area }) {
                 href={contatti.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-white/50 transition-colors hover:text-white"
+                className="-m-2 p-2 text-white/50 transition-colors hover:text-white"
                 aria-label="Instagram"
               >
                 <svg
@@ -69,7 +69,7 @@ export function Footer({ currentArea }: { currentArea?: Area }) {
 
           <div>
             <p className="eyebrow text-white/50">Le quattro aree</p>
-            <ul className="mt-5 space-y-2.5">
+            <ul className="mt-5 space-y-0.5">
               {allAreas.map((a) => {
                 const isCurrent = a.key === currentArea;
                 return (
@@ -79,8 +79,8 @@ export function Footer({ currentArea }: { currentArea?: Area }) {
                       aria-current={isCurrent ? "page" : undefined}
                       className={
                         isCurrent
-                          ? "text-sm text-white"
-                          : "text-sm text-white/70 transition-colors hover:text-white"
+                          ? "inline-block py-1 text-sm text-white"
+                          : "inline-block py-1 text-sm text-white/70 transition-colors hover:text-white"
                       }
                     >
                       {a.label}
@@ -91,12 +91,12 @@ export function Footer({ currentArea }: { currentArea?: Area }) {
             </ul>
 
             <p className="eyebrow mt-8 text-white/50">Il centro</p>
-            <ul className="mt-5 space-y-2.5">
+            <ul className="mt-5 space-y-0.5">
               {centroLinks.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm text-white/70 transition-colors hover:text-white"
+                    className="inline-block py-1 text-sm text-white/70 transition-colors hover:text-white"
                   >
                     {link.label}
                   </Link>
@@ -115,7 +115,7 @@ export function Footer({ currentArea }: { currentArea?: Area }) {
               <li>
                 <a
                   href={`tel:${contatti.telefono}`}
-                  className="hover:text-white"
+                  className="-my-1 inline-block py-1 hover:text-white"
                 >
                   {contatti.telefonoLeggibile}
                 </a>
@@ -123,7 +123,7 @@ export function Footer({ currentArea }: { currentArea?: Area }) {
               <li>
                 <a
                   href={`mailto:${contatti.email}`}
-                  className="break-all hover:text-white"
+                  className="-my-1 inline-block break-all py-1 hover:text-white"
                 >
                   {contatti.email}
                 </a>
@@ -133,7 +133,7 @@ export function Footer({ currentArea }: { currentArea?: Area }) {
                   href={contatti.booking}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-white transition-colors hover:text-area-glow"
+                  className="-my-1 inline-block py-1 text-white transition-colors hover:text-area-glow"
                 >
                   Prenota golf indoor →
                 </a>
@@ -170,19 +170,19 @@ export function Footer({ currentArea }: { currentArea?: Area }) {
           <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
             <Link
               href="/privacy-policy"
-              className="transition-colors hover:text-white"
+              className="-my-1 inline-block py-1 transition-colors hover:text-white"
             >
               Privacy Policy
             </Link>
             <Link
               href="/cookie-policy"
-              className="transition-colors hover:text-white"
+              className="-my-1 inline-block py-1 transition-colors hover:text-white"
             >
               Cookie Policy
             </Link>
             {/* Revocare il consenso deve costare quanto darlo: il pannello
                 si riapre da qui, su ogni pagina. */}
-            <PreferenzeCookie className="transition-colors hover:text-white" />
+            <PreferenzeCookie className="-my-1 inline-block py-1 transition-colors hover:text-white" />
           </div>
         </div>
       </div>

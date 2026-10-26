@@ -111,7 +111,7 @@ export default async function ServizioPage({ params }: Props) {
           </WhatsAppButton>
           <Link
             href="/servizi"
-            className="text-sm text-white underline-offset-4 transition-opacity hover:opacity-75 hover:underline"
+            className="inline-flex min-h-[24px] items-center text-sm text-white underline-offset-4 transition-opacity hover:opacity-75 hover:underline"
           >
             ← Tutte le attività
           </Link>

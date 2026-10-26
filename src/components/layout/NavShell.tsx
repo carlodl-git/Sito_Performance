@@ -176,11 +176,15 @@ export function NavOverlay({
         aperto ? "visible opacity-100" : "invisible opacity-0"
       }`}
     >
+      {/* `my-auto` e non `justify-center`: su schermi bassi (iPhone SE,
+          telefono in orizzontale) il centraggio spingeva le prime voci
+          sotto l'header, fuori dalla zona che si può scorrere. Così il
+          menu è centrato se ci sta e scorre dall'alto se non ci sta. */}
       <nav
-        className="container-narrow flex h-full flex-col justify-center overflow-y-auto py-10"
+        className="container-narrow flex h-full flex-col overflow-y-auto py-10"
         aria-label="Menu"
       >
-        {children}
+        <div className="my-auto flex flex-col">{children}</div>
       </nav>
     </div>
   );
