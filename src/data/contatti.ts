@@ -29,14 +29,24 @@ export const contatti = {
   /** Lo stesso numero, come si legge. */
   telefonoLeggibile: "+39 331 405 9134",
   email: "info@montecchiaperformancecenter.it",
-  booking: "https://booking.montecchiaperformancecenter.it",
-  facebook: "https://www.facebook.com/montecchiaperformancecenter",
-  instagram: "https://www.instagram.com/montecchiaperformancecenter",
+  /** Diretto alla pagina di prenotazione, non alla home del gestionale. */
+  booking: "https://booking.montecchiaperformancecenter.it/book",
+  /**
+   * I profili del centro, come li linka il WordPress in produzione
+   * (letto il 22/10/2026). Su Instagram il nome ha i trattini bassi:
+   * "montecchiaperformancecenter" senza trattini non è il centro.
+   */
+  facebook: "https://www.facebook.com/montecchiaperformancecenter/",
+  instagram: "https://www.instagram.com/montecchia_performance_center/",
   /**
    * Due orari, non uno. La palestra sta aperta molto più a lungo della
    * segreteria, e tenerli uniti faceva credere che alle 20:30 ci fosse
    * qualcuno al telefono. Il vecchio sito li teneva distinti ed è giusto
    * così.
+   *
+   * La segreteria non ha un orario fisso: si fissa un appuntamento su
+   * WhatsApp (Carlo, 22/10/2026). Per questo è una frase e non una
+   * tabella.
    *
    * ⚠️ DA CONFERMARE COL CENTRO. Questi valori sono ripresi dal
    * WordPress in produzione (letto il 01/09/2026), che è la fonte più
@@ -62,11 +72,8 @@ export const contatti = {
       },
       { giorni: "Dom", ore: "chiuso", schema: null },
     ],
-    segreteria: [
-      { giorni: "Lun–Gio", ore: "9:30 – 16:00" },
-      { giorni: "Ven", ore: "9:30 – 15:30" },
-      { giorni: "Sab e Dom", ore: "chiusa" },
-    ],
+    segreteria:
+      "Orari variabili: fissa un appuntamento scrivendoci su WhatsApp.",
   },
 } as const;
 

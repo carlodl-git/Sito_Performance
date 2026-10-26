@@ -38,7 +38,14 @@ export const services: Service[] = [
       "Valutazione iniziale e re-test ogni 4-6 settimane",
       "Integrazione con osteopata, fisioterapista, nutrizionista del centro",
     ],
-    relatedTeamSlugs: ["anna-simone", "sascha-antoniutti"],
+    // Tutti i trainer del centro: il personal si fa con chiunque di loro.
+    relatedTeamSlugs: [
+      "ilaria-maso",
+      "anna-simone",
+      "sascha-antoniutti",
+      "anselmo-pagani",
+      "francesco-cafa",
+    ],
     image: {
       src: "/wp-content/uploads/2016/05/personal-hydrogen.jpg",
       alt: "Personal training al Montecchia Performance Center con Hydrogen Tecnogym",

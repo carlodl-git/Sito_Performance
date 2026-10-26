@@ -90,9 +90,14 @@
     --famiglia: 138 98 52; /* #8A6234, ottone */
     --famiglia-tint: 243 237 227; /* #F3EDE3 */
   }
-  /* Le due famiglie dello Studio Reformer. Compaiono solo nel
-     calendario della pagina Pilates, insieme al Matwork in salvia:
-     servono due colori distinti da quello e tra loro. */
+  /* Le tre famiglie del Pilates: Matwork, mini gruppo e circuito.
+     Nel calendario della pagina Pilates stanno da sole, e il Matwork
+     ha un colore suo invece del salvia di "Corpo e mente": su quella
+     pagina "Corpo e mente" non diceva cosa fosse la lezione. */
+  [data-famiglia="matwork"] {
+    --famiglia: 74 101 120; /* #4A6578, ardesia blu: 5.8:1 sull'avorio */
+    --famiglia-tint: 234 239 242; /* #EAEFF2 */
+  }
   [data-famiglia="reformer"] {
     --famiglia: 154 82 54; /* #9A5236, terracotta: 5.5:1 sull'avorio */
     --famiglia-tint: 245 235 230; /* #F5EBE6 */

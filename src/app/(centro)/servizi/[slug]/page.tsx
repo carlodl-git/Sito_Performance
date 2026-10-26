@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -164,12 +165,22 @@ export default async function ServizioPage({ params }: Props) {
                           href={`/team/${m.slug}`}
                           className="group flex items-center gap-3"
                         >
-                          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary/8 font-display text-primary">
-                            {m.name
-                              .split(" ")
-                              .map((n) => n[0])
-                              .join("")}
-                          </div>
+                          {m.photo ? (
+                            <Image
+                              src={m.photo}
+                              alt=""
+                              width={48}
+                              height={48}
+                              className="h-12 w-12 shrink-0 rounded-full object-cover object-[center_20%]"
+                            />
+                          ) : (
+                            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary/8 font-display text-primary">
+                              {m.name
+                                .split(" ")
+                                .map((n) => n[0])
+                                .join("")}
+                            </div>
+                          )}
                           <div>
                             <p className="font-display text-base text-primary group-hover:text-accent">
                               {m.name}

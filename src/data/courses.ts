@@ -143,8 +143,8 @@ export function istruttoriDi(corso: string): string | undefined {
    `schedule`, e `schedulePilates` lo riprende da lì.
    ============================================================ */
 
-const R = "Reformer";
-const C = "Circuito Reformer";
+const R = "Mini gruppo Reformer";
+const C = "Circuito Pilates";
 
 const scheduleReformer: ScheduleRow[] = [
   { start: "08:00", courses: [null, null, C, null, null, null, null] },
@@ -195,6 +195,7 @@ export type Famiglia =
   | "cardio"
   | "corpo-mente"
   | "golf"
+  | "matwork"
   | "reformer"
   | "circuito-reformer";
 
@@ -215,13 +216,18 @@ export const famiglie: Record<Famiglia, { label: string; descrizione: string }> 
     label: "Golf",
     descrizione: "Preparazione specifica per il gesto del golf.",
   },
+  matwork: {
+    label: "Pilates Matwork",
+    descrizione: "Pilates a corpo libero, sul tappetino.",
+  },
   reformer: {
-    label: "Reformer · mini gruppi da 3",
-    descrizione: "Lezione sul Reformer, in mini gruppi da 3 persone.",
+    label: "Mini gruppo · max 3",
+    descrizione: "Lezione sul Reformer, al massimo 3 persone.",
   },
   "circuito-reformer": {
-    label: "Circuito Reformer",
-    descrizione: "Il Reformer in circuito, con un gruppo più ampio.",
+    label: "Circuito · max 6",
+    descrizione:
+      "Reformer, Springboard e altri attrezzi in circuito, al massimo 6 persone.",
   },
 };
 
@@ -239,9 +245,9 @@ export const famigliaPerCorso: Record<string, Famiglia> = {
   "Brucia Grassi": "cardio",
   "Step and Sculpt": "cardio",
   "Tone up & Cardio": "cardio",
-  "Pilates Matwork": "corpo-mente",
-  Reformer: "reformer",
-  "Circuito Reformer": "circuito-reformer",
+  "Pilates Matwork": "matwork",
+  [R]: "reformer",
+  [C]: "circuito-reformer",
   "Hatha Yoga": "corpo-mente",
   "Fit for Golf & Core": "golf",
   "Fit for Golf & Mobility": "golf",

@@ -135,7 +135,7 @@ export function Footer({ currentArea }: { currentArea?: Area }) {
                   rel="noopener noreferrer"
                   className="text-white transition-colors hover:text-area-glow"
                 >
-                  Prenota il campo da golf →
+                  Prenota golf indoor →
                 </a>
               </li>
             </ul>
@@ -152,13 +152,9 @@ export function Footer({ currentArea }: { currentArea?: Area }) {
             </ul>
 
             <p className="eyebrow mt-8 text-white/50">Segreteria</p>
-            <ul className="mt-5 space-y-1 text-sm text-white/70">
-              {contatti.orari.segreteria.map((o) => (
-                <li key={o.giorni}>
-                  {o.giorni}: {o.ore}
-                </li>
-              ))}
-            </ul>
+            <p className="mt-5 text-sm text-white/70">
+              {contatti.orari.segreteria}
+            </p>
           </div>
         </div>
 

@@ -80,9 +80,9 @@ export default function ContattiPage() {
                 </p>
               </address>
 
-              {/* Palestra e segreteria hanno orari diversi: la sala è aperta
-                  fino alle 21, ma al telefono non risponde più nessuno dalle
-                  16. Separarli evita la chiamata a vuoto. */}
+              {/* Palestra e segreteria hanno orari diversi: la sala ha un
+                  orario fisso, la segreteria no, e si fissa un appuntamento
+                  su WhatsApp. Separarli evita il viaggio a vuoto. */}
               <div className="mt-10 grid gap-8 sm:grid-cols-2">
                 <div>
                   <p className="eyebrow">Palestra</p>
@@ -99,23 +99,12 @@ export default function ContattiPage() {
                 </div>
                 <div>
                   <p className="eyebrow">Segreteria</p>
-                  <ul className="mt-4 space-y-1 text-ink-soft">
-                    {contatti.orari.segreteria.map((o) => (
-                      <li key={o.giorni}>
-                        <span className="inline-block w-24 text-primary">
-                          {o.giorni}
-                        </span>
-                        {o.ore}
-                      </li>
-                    ))}
-                  </ul>
+                  <p className="mt-4 text-ink-soft">
+                    {contatti.orari.segreteria}
+                  </p>
                 </div>
               </div>
 
-              <p className="mt-6 text-sm text-ink-soft">
-                I professionisti ricevono anche la mattina presto e la sera,
-                fuori dagli orari di segreteria.
-              </p>
 
               <div className="mt-10">
                 <MappaConsenso

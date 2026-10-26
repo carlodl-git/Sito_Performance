@@ -22,14 +22,14 @@ export const metadata: Metadata = {
     absolute: "Pilates Studio Reformer a Selvazzano Dentro (Padova)",
   },
   description:
-    "Pilates Studio Reformer alla Montecchia: lezioni individuali, in duetto e in piccolo gruppo. Forza profonda, mobilità e postura. Selvazzano Dentro, Padova.",
+    "Pilates Studio Reformer alla Montecchia: lezioni individuali, mini gruppi da 3 e circuito fino a 6 con Reformer, Springboard e altri attrezzi. Selvazzano Dentro, Padova.",
   alternates: {
     canonical: "https://www.montecchiaperformancecenter.it/pilates",
   },
   openGraph: {
     title: "Pilates Studio Reformer alla Montecchia",
     description:
-      "Lezioni di Pilates sul Reformer, individuali e in piccolo gruppo. Selvazzano Dentro, Padova.",
+      "Pilates sul Reformer: individuale, mini gruppo da 3 e circuito fino a 6. Selvazzano Dentro, Padova.",
     url: "https://www.montecchiaperformancecenter.it/pilates",
     siteName: "Pilates Studio Reformer alla Montecchia",
     locale: "it_IT",
@@ -56,21 +56,22 @@ const metodo = [
   },
 ];
 
+/** Le tre modalità dello studio (Ilaria Maso, 22/10/2026). */
 const lezioni = [
   {
     name: "Individuale",
-    who: "Una persona, un Reformer",
+    who: "Una persona, un'istruttrice",
     text: "La lezione è costruita sul tuo corpo: obiettivi, storia, eventuali limitazioni. È il formato con cui consigliamo di iniziare.",
   },
   {
-    name: "Duetto",
-    who: "Due persone, due Reformer",
-    text: "Stessa attenzione dell'individuale, condivisa con un'altra persona. Funziona bene tra chi ha un livello simile.",
+    name: "Mini gruppo",
+    who: "Massimo 3 persone",
+    text: "Lezione sul Reformer in tre al massimo: l'istruttrice corregge ognuno su ogni esercizio, e il gruppo dà ritmo alla lezione.",
   },
   {
-    name: "Piccolo gruppo",
-    who: "Gruppi contenuti",
-    text: "Il formato più accessibile, tenuto piccolo apposta: l'istruttrice deve poter correggere ognuno su ogni esercizio.",
+    name: "Circuito",
+    who: "Massimo 6 persone",
+    text: "Reformer, Springboard e altri attrezzi in circuito, per vivere il Pilates a 360 gradi. Si cambia stazione e si lavora sul corpo da più lati.",
   },
 ];
 
@@ -93,7 +94,7 @@ export default function StudioPilatesPage() {
       <PageHero
         full
         title={meta.label}
-        intro="Uno studio dedicato al Pilates sul Reformer. Lezioni individuali, in duetto e in piccolo gruppo, sempre con un'istruttrice accanto."
+        intro="Uno studio dedicato al Pilates sul Reformer. Lezioni individuali, in mini gruppo da 3 e in circuito fino a 6, sempre con un'istruttrice accanto."
         image={meta.image}
       >
         <WhatsAppButton message={meta.whatsapp} variant="light">
@@ -113,7 +114,7 @@ export default function StudioPilatesPage() {
 
       {/* ============================================================
           IL PILATES A CALENDARIO
-          Reformer e Circuito Reformer dallo studio, Matwork dalla sala
+          Mini gruppo e circuito dallo studio, Matwork dalla sala
           corsi: un calendario solo, perché chi cerca "Pilates" non sa
           (e non deve sapere) in quale sala si fa. I dati sono in
           data/courses.ts, `schedulePilates`.
@@ -126,13 +127,13 @@ export default function StudioPilatesPage() {
           <SectionHeading
             eyebrow="Calendario"
             title="Orario delle lezioni"
-            intro="Stagione 2026/2027: Reformer in mini gruppi da 3 persone, Circuito Reformer e Pilates Matwork. Individuale e duetto si concordano volta per volta, sull'agenda dell'istruttrice."
+            intro="Stagione 2026/2027: mini gruppi sul Reformer (massimo 3), circuito con Reformer, Springboard e altri attrezzi (massimo 6) e Pilates Matwork. Le lezioni individuali si concordano volta per volta, sull'agenda dell'istruttrice."
           />
           <div className="mt-12">
             <CourseTimetable calendario={schedulePilates} />
           </div>
           <p className="mt-8 text-sm text-muted">
-            Solo su prenotazione. Per un individuale o un duetto, scrivici su
+            Solo su prenotazione. Per una lezione individuale, scrivici su
             WhatsApp e troviamo l&apos;orario.
           </p>
         </div>
@@ -250,7 +251,7 @@ export default function StudioPilatesPage() {
           </h2>
           <p className="mx-auto mt-6 max-w-lg text-white/70">
             Fissiamo la prima lezione di valutazione e scegliamo insieme il
-            formato giusto: individuale, in duetto o in piccolo gruppo.
+            formato giusto: individuale, in mini gruppo o in circuito.
           </p>
           <div className="mt-10 flex flex-wrap justify-center gap-4">
             <WhatsAppButton message={meta.whatsapp} variant="light">

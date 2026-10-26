@@ -119,11 +119,14 @@ function Legenda({
 function Corso({
   nome,
   famiglia,
+  orario,
   spento = false,
   className = "",
 }: {
   nome: string;
   famiglia?: Famiglia;
+  /** L'ora della lezione, quando la riga della griglia ne raccoglie più d'una. */
+  orario?: string;
   /** Fuori dal filtro: resta al suo posto, ma si fa da parte. */
   spento?: boolean;
   className?: string;
@@ -137,6 +140,11 @@ function Corso({
           : "border-line bg-paper-alt text-primary"
       } ${spento ? "opacity-25" : ""} ${className}`}
     >
+      {orario && (
+        <span className="mb-0.5 block text-[0.75rem] font-medium tabular-nums text-ink-soft">
+          {orario}
+        </span>
+      )}
       {nome}
       {/* Chi lo tiene: dal nome del corso, i nomi stanno in team.ts. */}
       {istruttoriDi(nome) && (
@@ -148,12 +156,66 @@ function Corso({
   );
 }
 
+type Cella = { corso: string; start: string; end?: string } | null;
+
+/** Una riga della griglia: uno o più orari vicini, mai due corsi nello stesso giorno. */
+type RigaGriglia = { starts: string[]; end?: string; celle: Cella[] };
+
+function minuti(ora: string): number {
+  const [h, m] = ora.split(":").map(Number);
+  return h * 60 + m;
+}
+
+/** Entro quanti minuti due orari si leggono come la stessa riga. */
+const STESSA_RIGA = 15;
+
+/**
+ * Unisce le righe con orari vicini che non si pestano i piedi. Il
+ * poster ha "19:00" per lo yoga del martedì e giovedì e "19:15" per il
+ * Tone up del lunedì e mercoledì: due righe quasi vuote una sotto
+ * l'altra, che sembravano due turni della stessa sera. Unite, la sera
+ * si legge come una sola fascia e ogni casella dice la sua ora.
+ *
+ * Non unisce mai due lezioni nello stesso giorno: lì l'orario diverso
+ * è informazione vera (17:30 e 18:15 sono due lezioni in fila).
+ */
+function unisciRighe(righe: ScheduleRow[]): RigaGriglia[] {
+  const ordinate = [...righe].sort((a, b) => a.start.localeCompare(b.start));
+  const out: RigaGriglia[] = [];
+  for (const r of ordinate) {
+    const ultima = out[out.length - 1];
+    const unibile =
+      ultima &&
+      minuti(r.start) - minuti(ultima.starts[0]) <= STESSA_RIGA &&
+      fasciaDi(r.start) === fasciaDi(ultima.starts[0]) &&
+      r.courses.every((c, i) => !c || !ultima.celle[i]);
+    if (unibile) {
+      if (!ultima.starts.includes(r.start)) ultima.starts.push(r.start);
+      if (ultima.end !== r.end) ultima.end = undefined;
+      r.courses.forEach((c, i) => {
+        if (c) ultima.celle[i] = { corso: c, start: r.start, end: r.end };
+      });
+    } else {
+      out.push({
+        starts: [r.start],
+        end: r.end,
+        celle: r.courses.map((c) =>
+          c ? { corso: c, start: r.start, end: r.end } : null,
+        ),
+      });
+    }
+  }
+  return out;
+}
+
 /** Le righe raggruppate per fascia, nell'ordine della giornata. */
-function perFascia(righe: ScheduleRow[]): { fascia: Fascia; righe: ScheduleRow[] }[] {
+function perFascia(
+  righe: RigaGriglia[],
+): { fascia: Fascia; righe: RigaGriglia[] }[] {
   return (Object.keys(fasce) as Fascia[])
     .map((fascia) => ({
       fascia,
-      righe: righe.filter((r) => fasciaDi(r.start) === fascia),
+      righe: righe.filter((r) => fasciaDi(r.starts[0]) === fascia),
     }))
     .filter((g) => g.righe.length > 0);
 }
@@ -174,7 +236,9 @@ export function CourseTimetable({
     ? calendario
         .map((r) => ({
           ...r,
-          courses: r.courses.map((c) => (c && soloCorsi.includes(c) ? c : null)),
+          courses: r.courses.map((c) =>
+            c && soloCorsi.includes(c) ? c : null,
+          ),
         }))
         .filter((r) => r.courses.some(Boolean))
     : calendario;
@@ -203,7 +267,11 @@ export function CourseTimetable({
   /* Su telefono il filtro toglie invece di spegnere: in un elenco lungo
      le righe sbiadite sono solo altra strada da scorrere. */
   const elencoMobile = perGiorno
-    .map((g, i) => ({ ...g, i, lezioni: g.lezioni.filter((l) => nelFiltro(l.corso)) }))
+    .map((g, i) => ({
+      ...g,
+      i,
+      lezioni: g.lezioni.filter((l) => nelFiltro(l.corso)),
+    }))
     .filter((g) => g.lezioni.length > 0);
 
   const notaVuoti = giorniVuoti.length > 0 && (
@@ -294,58 +362,77 @@ export function CourseTimetable({
               ))}
             </tr>
           </thead>
-          {perFascia(righe).map(({ fascia, righe: righeFascia }) => (
-            <tbody key={fascia}>
-              <tr>
-                <th
-                  scope="rowgroup"
-                  colSpan={giorniPieni.length + 1}
-                  className="eyebrow pb-2 pt-7 text-left font-medium text-area"
-                >
-                  {fasce[fascia]}
-                </th>
-              </tr>
-              {righeFascia.map((row) => (
-                <tr
-                  key={`${row.start}-${row.end}`}
-                  className="border-b border-line"
-                >
+          {perFascia(unisciRighe(righe)).map(
+            ({ fascia, righe: righeFascia }) => (
+              <tbody key={fascia}>
+                <tr>
                   <th
-                    scope="row"
-                    className="whitespace-nowrap py-3 pr-4 align-middle text-left font-normal"
+                    scope="rowgroup"
+                    colSpan={giorniPieni.length + 1}
+                    className="eyebrow pb-2 pt-7 text-left font-medium text-area"
                   >
-                    <span className="block text-sm font-medium tabular-nums text-primary">
-                      {row.start}
-                    </span>
-                    {row.end && (
-                      <span className="block text-xs tabular-nums text-muted">
-                        → {row.end}
-                      </span>
-                    )}
+                    {fasce[fascia]}
                   </th>
-                  {giorniPieni.map(({ giorno, i }) => {
-                    const course = row.courses[i];
-                    return (
-                      <td key={giorno} className="px-1.5 py-2 align-middle">
-                        {course ? (
-                          <Corso
-                            nome={course}
-                            famiglia={famigliaDi(course)}
-                            spento={!nelFiltro(course)}
-                          />
-                        ) : (
-                          /* Niente pallino al posto della cella vuota: il vuoto
+                </tr>
+                {righeFascia.map((row) => {
+                  /* Più orari nella stessa riga: l'intestazione dà la
+                   fascia, l'ora esatta la dice ogni casella. */
+                  const misti = row.starts.length > 1;
+                  return (
+                    <tr
+                      key={row.starts.join("-")}
+                      className="border-b border-line"
+                    >
+                      <th
+                        scope="row"
+                        className="whitespace-nowrap py-3 pr-4 align-middle text-left font-normal"
+                      >
+                        {row.starts.map((ora) => (
+                          <span
+                            key={ora}
+                            className="block text-sm font-medium tabular-nums text-primary"
+                          >
+                            {ora}
+                          </span>
+                        ))}
+                        {row.end && (
+                          <span className="block text-xs tabular-nums text-muted">
+                            → {row.end}
+                          </span>
+                        )}
+                      </th>
+                      {giorniPieni.map(({ giorno, i }) => {
+                        const cella = row.celle[i];
+                        return (
+                          <td key={giorno} className="px-1.5 py-2 align-middle">
+                            {cella ? (
+                              <Corso
+                                nome={cella.corso}
+                                famiglia={famigliaDi(cella.corso)}
+                                orario={
+                                  misti
+                                    ? cella.end
+                                      ? `${cella.start}–${cella.end}`
+                                      : cella.start
+                                    : undefined
+                                }
+                                spento={!nelFiltro(cella.corso)}
+                              />
+                            ) : (
+                              /* Niente pallino al posto della cella vuota: il vuoto
                              si legge già come vuoto, e il pallino veniva letto
                              a voce dagli screen reader riga per riga. */
-                          <span className="sr-only">nessun corso</span>
-                        )}
-                      </td>
-                    );
-                  })}
-                </tr>
-              ))}
-            </tbody>
-          ))}
+                              <span className="sr-only">nessun corso</span>
+                            )}
+                          </td>
+                        );
+                      })}
+                    </tr>
+                  );
+                })}
+              </tbody>
+            ),
+          )}
         </table>
         {notaVuoti}
       </div>

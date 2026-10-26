@@ -64,9 +64,9 @@ export const areaMeta: Record<Area, AreaMeta> = {
     label: "Pilates Studio Reformer",
     navLabel: "Pilates",
     href: "/pilates",
-    tagline: "Individuale, in duetto o in piccolo gruppo",
+    tagline: "Individuale, mini gruppo da 3 o circuito fino a 6",
     blurb:
-      "Uno studio dedicato al Pilates sul Reformer: lavoro di precisione su forza profonda, mobilità e postura, seguito uno a uno dall'istruttrice.",
+      "Uno studio dedicato al Pilates sul Reformer: lavoro di precisione su forza profonda, mobilità e postura, seguito da vicino dall'istruttrice.",
     // TODO FOTO: non esiste ancora una foto del Reformer né dello studio.
     // Questa è una lezione all'aperto sul prato del club: è una foto vera,
     // ma non è il Pilates. L'alt dice quello che si vede, non quello che
