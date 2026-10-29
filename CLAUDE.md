@@ -125,8 +125,12 @@ pagina: sono i due controlli che hanno pescato più errori.
    vecchio sito etichettato "Golf"). L'indirizzo invece è verificato:
    golfmontecchia.it e la privacy policy dicono la stessa cosa.
 3. **Listini e orari** dello Studio Pilates e dell'area Salute: mancano.
-4. **Deploy.** Nessun ambiente. Va su Vercel **sotto l'org `scailetech`**,
-   mai su account personali, e la produzione richiede sign-off.
+4. **Deploy.** Il sito sta su Vercel nel team **Carlo's projects**
+   (`carlos-projects-f1429a02`), non sotto `scailetech` (Carlo,
+   2026-10-29). Ogni push su `main` va in produzione su due progetti
+   gemelli, `sito-performance` e `sitowebperformance`: uno dei due è
+   di troppo. Il dominio montecchiaperformancecenter.it punta ancora al
+   WordPress su Aruba: il cambio DNS richiede sign-off.
 5. ~~Hero delle pagine `(centro)` a mano~~ — fatto. Tutte usano
    `PageHero`; l'unico `<h1>` scritto a mano resta in `not-found.tsx`,
    che non è un hero. Il prop `backLink` copre i rimandi "← Home".
