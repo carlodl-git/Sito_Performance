@@ -47,6 +47,8 @@ opacità di Tailwind (`bg-area/10`) funzionano.
 | `team.ts` | Le persone. `teamByArea()` per le sezioni delle aree. |
 | `courses.ts` | Orario corsi 2025/26. |
 | `blog.ts` | I post. |
+| `prezzi.ts` | Listino pubblicato: solo Reformer 2026/27. Il listino palestra 2026/27 è in bozza e non si pubblica. |
+| `faq.ts` | Le domande di chi non è mai venuto (Pilates, Palestra). Solo fatti verificati. |
 
 Rinominare un'area o correggere un numero di telefono deve essere una
 modifica a **un** file. Se ti trovi a cambiare la stessa stringa in due
@@ -80,6 +82,22 @@ duplicate per area: un centro solo, non quattro rubriche.
 - Classi condivise in `globals.css`: `heading-display/section/sub`,
   `eyebrow`, `lead`, `manifesto`, `row-rule`, `area-num`, `link-area`.
 
+## Chi arriva dai social
+
+Il pubblico nuovo arriva da Instagram, su telefono, soprattutto per
+Pilates Reformer e corsi. Per questo:
+
+- Le pagine d'area hanno una barra WhatsApp fissa in basso sotto `lg`
+  (`BarraContatto`, montata da `AreaLayout`).
+- `WhatsAppButton` legge `utm_source` o il referrer della pagina
+  d'ingresso e, al clic, aggiunge "Vi ho visto su Instagram." al
+  messaggio. Tutto in memoria: niente cookie né storage. Il link nel
+  bio di Instagram va quindi scritto con `?utm_source=instagram`
+  (es. `/pilates?utm_source=instagram`).
+- Pilates e Palestra hanno "Le domande di chi inizia" (`DomandeFrequenti`).
+  La prima lezione Pilates **non** è gratuita (Carlo, 29/10/2026): la
+  consulenza gratuita vale per palestra e Salute.
+
 ## Cookie e analytics
 
 Il sito non deposita niente di suo. I due soli elementi che scrivono sul
@@ -94,6 +112,9 @@ dispositivo sono Google Analytics 4 e la mappa Google in `/contatti`, e
   segnaposto con l'indirizzo e il link a Maps. **Attenzione**: gli eventi
   della libreria (`cc:onConsent`, `cc:onChange`) si ascoltano su
   `window`, non su `document`.
+- Ogni clic su WhatsApp manda a GA4 l'evento `contatto_whatsapp`
+  (`pagina`, `origine`), ma solo se GA4 è già caricato, cioè dopo il
+  consenso.
 - L'ID di GA4 sta in `NEXT_PUBLIC_GA_ID` (vedi `.env.example`). Se non è
   impostata, Analytics non viene mai caricato. La property del vecchio
   WordPress è `G-5SB29CK9V0`.
@@ -124,7 +145,10 @@ pagina: sono i due controlli che hanno pescato più errori.
    decidere anche se pubblicare il secondo numero (+39 049 8055550, sul
    vecchio sito etichettato "Golf"). L'indirizzo invece è verificato:
    golfmontecchia.it e la privacy policy dicono la stessa cosa.
-3. **Listini e orari** dello Studio Pilates e dell'area Salute: mancano.
+3. **Listini**: quello Reformer è pubblicato (manca il prezzo
+   dell'individuale, che non è nel listino). Mancano palestra (listino
+   2026/27 in bozza) e Salute. Nelle FAQ mancano parcheggio,
+   spogliatoi e cosa portare: da chiedere al centro.
 4. **Deploy.** Il sito sta su Vercel nel team **Carlo's projects**
    (`carlos-projects-f1429a02`), non sotto `scailetech` (Carlo,
    2026-10-29). Ogni push su `main` va in produzione su due progetti

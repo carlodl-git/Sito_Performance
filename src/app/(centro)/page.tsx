@@ -190,9 +190,8 @@ export default function HomePage() {
             La prima consulenza è gratuita
           </h2>
           <p className="mx-auto mt-5 max-w-lg text-white/70">
-            Vale per la palestra, per il Pilates Reformer e per l&apos;area
-            Salute: si guarda da dove parti e si sceglie insieme il percorso,
-            senza impegno.
+            Vale per la palestra e per l&apos;area Salute: si guarda da dove
+            parti e si sceglie insieme il percorso, senza impegno.
           </p>
           <div className="mt-10 flex flex-wrap justify-center gap-4">
             <WhatsAppButton>Scrivici su WhatsApp</WhatsAppButton>

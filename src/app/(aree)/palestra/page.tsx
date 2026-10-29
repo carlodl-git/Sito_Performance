@@ -8,6 +8,9 @@ import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { CourseTimetable } from "@/components/ui/CourseTimetable";
 import { areaMeta } from "@/data/areas";
 import { contatti } from "@/data/contatti";
+import { getTeamMember } from "@/data/team";
+import { faqPalestra } from "@/data/faq";
+import { DomandeFrequenti } from "@/components/ui/DomandeFrequenti";
 import { SchemaArea } from "@/components/seo/DatiStrutturati";
 
 const meta = areaMeta.palestra;
@@ -56,38 +59,37 @@ const modalita = [
 /**
  * I corsi di gruppo, con istruttore e scheda di approfondimento.
  * `slug` punta alla scheda in /servizi; è la stessa attività, non una diversa.
+ * `istruttore` è lo slug in team.ts: nome, ruolo e foto si leggono da lì.
+ * `null` dove l'istruttore non è ancora fissato: la scheda dice la
+ * stagione invece di un "da definire".
  */
 const corsi = [
   {
     name: "Functional Training",
     slug: "functional",
     desc: "Allenamento a corpo libero e con attrezzi per migliorare forza, mobilità e coordinazione. Sessioni di gruppo ad alta intensità adatte a tutti i livelli.",
-    instructor: "Anna Simone",
-    role: "Personal Trainer & Istruttrice Functional",
+    istruttore: "anna-simone",
     image: "/images/palestra-2.jpg",
   },
   {
     name: "Yoga",
     slug: "yoga",
     desc: "Pratica che unisce respiro, postura e consapevolezza. Lavora su flessibilità, equilibrio e gestione dello stress. Adatta a tutti i livelli, anche all'aperto nei mesi caldi.",
-    instructor: "Chiara Destro",
-    role: "Istruttrice Yoga & Pilates",
+    istruttore: "chiara-destro",
     image: "/images/yoga-esterno.jpg",
   },
   {
     name: "Group Training",
     slug: "allenamento-di-gruppo",
     desc: "Allenamento di gruppo ad alta intensità con programmi strutturati. Motivazione, risultati e spirito di squadra.",
-    instructor: "Sascha Antoniutti",
-    role: "Master Trainer & Personal Trainer",
+    istruttore: "sascha-antoniutti",
     image: "/images/palestra-3.jpg",
   },
   {
     name: "AcquaGym",
     slug: "piscina",
     desc: "Allenamento in acqua a basso impatto articolare: tonificazione, mobilità e cardio. Attivo solo nei mesi estivi (giugno, luglio, agosto).",
-    instructor: "Da definire",
-    role: "Istruttore/Istruttrice AcquaGym",
+    istruttore: null,
     image: "/images/acquagym.jpg",
   },
 ];
@@ -126,8 +128,11 @@ export default function PalestraPage() {
         intro="Una grande sala corsi e una saletta per il personal training, con un calendario settimanale fisso. Gruppi contenuti: ai corsi c'è sempre un istruttore che guarda come ti muovi."
         image={meta.image}
       >
-        <WhatsAppButton message={meta.whatsapp} variant="light">
-          Scrivici su WhatsApp
+        {/* L'offerta d'ingresso della palestra: per questo è rossa. Il
+            riquadro in fondo ripete la stessa offerta, a schermate di
+            distanza. */}
+        <WhatsAppButton message="Ciao! Vorrei prenotare una consulenza gratuita per la palestra">
+          Prenota la consulenza gratuita
         </WhatsAppButton>
       </PageHero>
 
@@ -271,20 +276,7 @@ export default function PalestraPage() {
                     {course.desc}
                   </p>
 
-                  <div className="mt-8 flex items-center gap-4">
-                    <span className="flex h-12 w-12 items-center justify-center rounded-full bg-area/10 font-display text-base text-area">
-                      {course.instructor
-                        .split(" ")
-                        .map((n) => n[0])
-                        .join("")}
-                    </span>
-                    <div>
-                      <p className="text-sm font-medium text-primary">
-                        {course.instructor}
-                      </p>
-                      <p className="text-sm text-muted">{course.role}</p>
-                    </div>
-                  </div>
+                  <Istruttore slug={course.istruttore} />
 
                   <Link href={`/servizi/${course.slug}`} className="link-area mt-8">
                     Scheda completa
@@ -344,6 +336,8 @@ export default function PalestraPage() {
         </section>
       )}
 
+      <DomandeFrequenti domande={faqPalestra} className="bg-area-tint" />
+
       {/* Consulenza gratuita */}
       <section
         id="prenota"
@@ -368,5 +362,32 @@ export default function PalestraPage() {
         </div>
       </section>
     </>
+  );
+}
+
+/** Chi tiene il corso, con la foto della pagina team. */
+function Istruttore({ slug }: { slug: string | null }) {
+  const m = slug ? getTeamMember(slug) : undefined;
+  if (!m) {
+    return (
+      <p className="mt-8 text-sm text-muted">
+        Solo d&apos;estate: giugno, luglio e agosto.
+      </p>
+    );
+  }
+  return (
+    <Link href={`/team/${m.slug}`} className="group mt-8 flex items-center gap-4">
+      <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full bg-area/10">
+        {m.photo && (
+          <Image src={m.photo} alt="" fill className="object-cover" sizes="48px" />
+        )}
+      </span>
+      <span>
+        <span className="block text-sm font-medium text-primary group-hover:text-area">
+          {m.name}
+        </span>
+        <span className="block text-sm text-muted">{m.role}</span>
+      </span>
+    </Link>
   );
 }

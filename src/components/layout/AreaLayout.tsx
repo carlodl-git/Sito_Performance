@@ -1,5 +1,6 @@
 import { Header } from "./Header";
 import { Footer } from "./Footer";
+import { BarraContatto } from "./BarraContatto";
 import type { Area } from "@/data/areas";
 
 /**
@@ -21,10 +22,12 @@ export function AreaLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div data-area={area} className="font-body flex min-h-screen flex-col">
+    // pb-20 sotto lg: lo spazio della barra fissa, così non copre il footer.
+    <div data-area={area} className="font-body flex min-h-screen flex-col pb-20 lg:pb-0">
       <Header />
       <main className="flex-1">{children}</main>
       <Footer currentArea={area} />
+      <BarraContatto area={area} />
     </div>
   );
 }

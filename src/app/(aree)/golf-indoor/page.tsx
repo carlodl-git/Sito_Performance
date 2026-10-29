@@ -6,6 +6,7 @@ import { teamByArea } from "@/data/team";
 import { PageHero } from "@/components/ui/PageHero";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { PersonCard } from "@/components/ui/PersonCard";
+import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { areaMeta } from "@/data/areas";
 import { contatti } from "@/data/contatti";
 import { SchemaArea } from "@/components/seo/DatiStrutturati";
@@ -135,6 +136,32 @@ export default function GolfIndoorPage() {
                 />
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Per chi non ha mai giocato. Il resto della pagina parla a chi
+          gioca già (TrackMan, K-Vest, PGA); chi arriva dai social spesso
+          non ha mai preso in mano una mazza, e il gestionale di
+          prenotazione non è il primo passo giusto per lui. */}
+      <section id="inizia" className="section-padding scroll-mt-24 bg-area-deep text-white">
+        <div className="container-narrow grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:items-end lg:gap-16">
+          <div>
+            <p className="eyebrow text-area-glow">Mai giocato?</p>
+            <h2 className="mt-4 font-display text-3xl font-normal tracking-tight sm:text-4xl">
+              Non serve saper giocare
+            </h2>
+            <p className="mt-6 max-w-[54ch] text-white/75">
+              Il simulatore è il modo più semplice di provare il golf: al
+              coperto, senza dover andare in campo. Si può iniziare con una
+              lezione con il maestro o venire a provare con gli amici.
+              Scrivici e ti diciamo come organizzarla.
+            </p>
+          </div>
+          <div>
+            <WhatsAppButton message="Ciao! Non ho mai giocato a golf, vorrei provare il simulatore" variant="light">
+              Scrivici su WhatsApp
+            </WhatsAppButton>
           </div>
         </div>
       </section>

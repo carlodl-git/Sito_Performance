@@ -1,4 +1,44 @@
+"use client";
+
 import { whatsappLink } from "@/data/contatti";
+
+/* ============================================================
+   DA DOVE ARRIVA CHI SCRIVE
+   Calcolato una volta, quando il modulo si carica sulla pagina
+   d'ingresso: è l'unico momento in cui URL e referrer dicono da dove
+   arriva la persona. Resta in memoria per tutta la navigazione
+   interna e sparisce chiudendo la pagina. Niente cookie né storage:
+   il sito continua a non scrivere nulla sul dispositivo.
+
+   Serve alla segreteria: "Vi ho visto su Instagram" nel messaggio
+   conta i contatti dai social senza bisogno di Analytics.
+   ============================================================ */
+
+const SORGENTI: Record<string, string> = {
+  instagram: "Instagram",
+  ig: "Instagram",
+  facebook: "Facebook",
+  fb: "Facebook",
+};
+
+const origine: string | null = (() => {
+  if (typeof window === "undefined") return null;
+  const utm = new URLSearchParams(window.location.search)
+    .get("utm_source")
+    ?.toLowerCase();
+  if (utm && SORGENTI[utm]) return SORGENTI[utm];
+  if (/instagram\.com/.test(document.referrer)) return "Instagram";
+  if (/facebook\.com/.test(document.referrer)) return "Facebook";
+  return null;
+})();
+
+function conOrigine(messaggio: string): string {
+  if (!origine) return messaggio;
+  const frase = `Vi ho visto su ${origine}.`;
+  return messaggio.startsWith("Ciao! ")
+    ? messaggio.replace("Ciao! ", `Ciao! ${frase} `)
+    : `${frase} ${messaggio}`;
+}
 
 /**
  * CTA principale del sito. È l'unico elemento che usa il rosso `cta`:
@@ -32,6 +72,17 @@ export function WhatsAppButton({
   return (
     <a
       href={whatsappLink(message)}
+      onClick={(e) => {
+        // Il link nell'HTML resta quello senza origine: è anche quello
+        // che vede chi non ha JavaScript.
+        e.currentTarget.href = whatsappLink(conOrigine(message));
+        // Parte solo se Analytics è stato caricato, cioè dopo il
+        // consenso: senza, `gtag` non esiste.
+        window.gtag?.("event", "contatto_whatsapp", {
+          pagina: window.location.pathname,
+          origine: origine ?? "diretto",
+        });
+      }}
       target="_blank"
       rel="noopener noreferrer"
       className={`inline-flex items-center justify-center gap-3 rounded-sm px-7 py-3.5 text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 ${styles} ${className}`}

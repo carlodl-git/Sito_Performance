@@ -7,10 +7,14 @@ import { schedulePilates } from "@/data/courses";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { areaMeta } from "@/data/areas";
 import { contatti } from "@/data/contatti";
+import { listinoReformer, reformerDaPerLezione, euro } from "@/data/prezzi";
+import { faqPilates } from "@/data/faq";
+import { DomandeFrequenti } from "@/components/ui/DomandeFrequenti";
 import { SchemaArea } from "@/components/seo/DatiStrutturati";
 
-// TODO (da confermare col centro): numero di Reformer, nome
-// dell'istruttrice, orari delle lezioni, listino.
+// L'ordine della pagina segue chi arriva da Instagram e non è mai
+// venuto: come si comincia, quanto costa, quando, e solo dopo il metodo.
+// Chi è già convinto trova l'orario al terzo blocco.
 // TODO FOTO: nessuna foto dello studio né del Reformer. Le due immagini
 // di questa pagina sono lezioni all'aperto sul prato del club: vere, ma
 // non sono il Pilates. Sono il primo asset da sostituire.
@@ -56,12 +60,31 @@ const metodo = [
   },
 ];
 
+/** Come si comincia: la prima cosa che chiede chi non è mai venuto. */
+const passi = [
+  {
+    n: "01",
+    title: "Scrivici",
+    text: "Su WhatsApp ci dici se hai già fatto Pilates e se hai qualche fastidio o limitazione. Ti proponiamo gli orari liberi.",
+  },
+  {
+    n: "02",
+    title: "La prima lezione",
+    text: "L'istruttrice guarda come ti muovi e regola il Reformer sul tuo corpo. Non serve esperienza, e non serve essere soci del golf.",
+  },
+  {
+    n: "03",
+    title: "Scegli come continuare",
+    text: `Mini gruppo o circuito, a lezione singola o a pacchetto. Con i pacchetti la lezione scende fino a ${euro(reformerDaPerLezione)}.`,
+  },
+];
+
 /** Le tre modalità dello studio (Ilaria Maso, 22/10/2026). */
 const lezioni = [
   {
     name: "Individuale",
     who: "Una persona, un'istruttrice",
-    text: "La lezione è costruita sul tuo corpo: obiettivi, storia, eventuali limitazioni. È il formato con cui consigliamo di iniziare.",
+    text: "La lezione è costruita sul tuo corpo: obiettivi, storia, eventuali limitazioni. Per chi vuole tutta l'attenzione dell'istruttrice.",
   },
   {
     name: "Mini gruppo",
@@ -94,20 +117,97 @@ export default function StudioPilatesPage() {
       <PageHero
         full
         title={meta.label}
-        intro="Uno studio dedicato al Pilates sul Reformer. Lezioni individuali, in mini gruppo da 3 e in circuito fino a 6, sempre con un'istruttrice accanto."
+        intro={`Uno studio dedicato al Pilates sul Reformer. Lezioni individuali, in mini gruppo da 3 e in circuito fino a 6, sempre con un'istruttrice accanto. Da ${euro(reformerDaPerLezione)} a lezione.`}
         image={meta.image}
       >
-        <WhatsAppButton message={meta.whatsapp} variant="light">
-          Scrivici su WhatsApp
-        </WhatsAppButton>
+        <div className="flex flex-wrap gap-4">
+          <WhatsAppButton message={meta.whatsapp} variant="light">
+            Scrivici su WhatsApp
+          </WhatsAppButton>
+          <a href="#prezzi" className="btn-area-light">
+            Vedi i prezzi
+          </a>
+        </div>
       </PageHero>
 
-      {/* Manifesto: cambia il respiro prima di entrare nel metodo. */}
-      <section className="section-padding">
+      {/* Come si comincia */}
+      <section id="inizia" className="section-padding scroll-mt-24">
         <div className="container-narrow">
-          <p className="manifesto">
-            Non è ginnastica veloce. È un lavoro paziente sul modo in cui stai
-            in piedi, respiri e ti muovi, che poi si sente in tutto il resto.
+          <SectionHeading
+            eyebrow="Prima volta"
+            title="Come si comincia"
+            intro="Non c'è un livello di ingresso: si parte da una lezione in cui guardiamo come ti muovi."
+          />
+          <div className="mt-14">
+            {passi.map((p) => (
+              <div key={p.n} className="row-rule">
+                <div className="grid gap-4 md:grid-cols-[auto_14rem_1fr] md:gap-12">
+                  <span className="area-num">{p.n}</span>
+                  <h3 className="heading-sub">{p.title}</h3>
+                  <p className="max-w-2xl text-ink-soft">{p.text}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+          <div className="mt-12">
+            <WhatsAppButton message={meta.whatsapp} variant="area">
+              Prenota la prima lezione
+            </WhatsAppButton>
+          </div>
+        </div>
+      </section>
+
+      {/* Le lezioni e i prezzi: prima dell'orario, perché l'orario usa i
+          nomi "mini gruppo" e "circuito" e qui si spiega cosa sono. */}
+      <section id="prezzi" className="section-padding scroll-mt-24 bg-area-tint">
+        <div className="container-narrow">
+          <SectionHeading
+            eyebrow="Lezioni e prezzi"
+            title="Tre modi di fare Pilates"
+            intro="Sempre su prenotazione, sempre con l'istruttrice accanto."
+          />
+
+          <div className="mt-14 grid gap-x-8 gap-y-12 lg:grid-cols-3">
+            {lezioni.map((l) => {
+              const listino = listinoReformer.find((x) => x.chi === l.who);
+              return (
+                <div key={l.name} className="border-t border-line pt-7">
+                  <h3 className="heading-sub">{l.name}</h3>
+                  <p className="eyebrow mt-3">{l.who}</p>
+                  <p className="mt-5 text-[0.95rem] leading-relaxed text-ink-soft">
+                    {l.text}
+                  </p>
+                  {listino ? (
+                    <dl className="mt-7 text-sm">
+                      {listino.pacchetti.map((p) => (
+                        <div
+                          key={p.lezioni}
+                          className="flex items-baseline justify-between gap-4 border-t border-line py-3"
+                        >
+                          <dt className="text-ink-soft">
+                            {p.lezioni === 1 ? "Lezione singola" : `${p.lezioni} lezioni`}
+                            {p.validitaMesi && (
+                              <span className="block text-xs text-muted">
+                                {euro(Math.round(p.prezzo / p.lezioni))} a lezione · entro {p.validitaMesi} mesi
+                              </span>
+                            )}
+                          </dt>
+                          <dd className="font-medium text-primary">{euro(p.prezzo)}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  ) : (
+                    <p className="mt-7 border-t border-line pt-3 text-sm text-ink-soft">
+                      Prezzo su richiesta, orario da concordare con l&apos;istruttrice.
+                    </p>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+
+          <p className="mt-12 text-sm text-muted">
+            Stagione 2026/2027. Prezzi IVA inclusa.
           </p>
         </div>
       </section>
@@ -122,7 +222,7 @@ export default function StudioPilatesPage() {
           Subito dopo il manifesto: chi arriva qui vuole sapere prima di
           tutto quando può venire, il metodo lo legge dopo.
           ============================================================ */}
-      <section id="orario" className="section-padding scroll-mt-24 bg-area-tint">
+      <section id="orario" className="section-padding scroll-mt-24">
         <div className="container-narrow">
           <SectionHeading
             eyebrow="Calendario"
@@ -149,9 +249,13 @@ export default function StudioPilatesPage() {
         />
       </section>
 
-      {/* Il metodo */}
+      {/* Il metodo, aperto dal manifesto */}
       <section id="metodo" className="section-padding scroll-mt-24">
         <div className="container-narrow">
+          <p className="manifesto mb-20">
+            Non è ginnastica veloce. È un lavoro paziente sul modo in cui stai
+            in piedi, respiri e ti muovi, che poi si sente in tutto il resto.
+          </p>
           <SectionHeading eyebrow="Il metodo" title="Perché il Reformer" />
 
           <div className="mt-14">
@@ -168,38 +272,8 @@ export default function StudioPilatesPage() {
         </div>
       </section>
 
-      {/* Le lezioni */}
-      <section id="lezioni" className="section-padding scroll-mt-24 bg-area-tint">
-        <div className="container-narrow">
-          <SectionHeading
-            eyebrow="Le lezioni"
-            title="Come si lavora"
-            intro="Tutte le lezioni sono su prenotazione e iniziano con una sessione di valutazione, per capire da dove partire."
-          />
-
-          <div className="mt-14 grid gap-x-8 gap-y-10 sm:grid-cols-3">
-            {lezioni.map((l) => (
-              <div key={l.name} className="border-t border-line pt-7">
-                <h3 className="heading-sub">{l.name}</h3>
-                <p className="eyebrow mt-3">{l.who}</p>
-                <p className="mt-5 text-[0.95rem] leading-relaxed text-ink-soft">
-                  {l.text}
-                </p>
-              </div>
-            ))}
-          </div>
-
-          <p className="mt-14 text-sm text-muted">
-            Tariffe aggiornate su richiesta:{" "}
-            <a href={`tel:${contatti.telefono}`} className="link-area">
-              {contatti.telefonoLeggibile}
-            </a>
-          </p>
-        </div>
-      </section>
-
       {/* A chi si rivolge */}
-      <section id="a-chi" className="section-padding scroll-mt-24">
+      <section id="a-chi" className="section-padding scroll-mt-24 bg-area-tint">
         <div className="container-narrow grid gap-14 lg:grid-cols-2 lg:gap-24">
           <div>
             <p className="eyebrow">A chi si rivolge</p>
@@ -229,16 +303,7 @@ export default function StudioPilatesPage() {
         </div>
       </section>
 
-      {/* Citazione */}
-      <section className="section-padding bg-area-tint">
-        <div className="container-narrow">
-          <blockquote className="manifesto">
-            «In dieci lezioni sentirai la differenza, in venti la vedrai, in
-            trenta avrai un corpo nuovo.»
-          </blockquote>
-          <p className="eyebrow mt-8 text-center">Joseph Pilates</p>
-        </div>
-      </section>
+      <DomandeFrequenti domande={faqPilates} />
 
       {/* Prenota */}
       <section
