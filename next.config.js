@@ -197,6 +197,7 @@ const nextConfig = {
       { source: '/events/:path*', destination: '/palestra', permanent: true },
       { source: '/event/:path*', destination: '/palestra', permanent: true },
       { source: '/workout_entries/:path*', destination: '/servizi', permanent: true },
+      { source: '/gallery_entries/:path*', destination: '/chi-siamo', permanent: true },
 
       // ---------- NOTE ----------
       // I PDF in /wp-content/uploads/* NON hanno redirect:
