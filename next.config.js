@@ -189,6 +189,14 @@ const nextConfig = {
       // /category/news/ → /blog: unica categoria del vecchio blog.
       { source: '/category/news', destination: '/blog', permanent: true },
       { source: '/category/news/', destination: '/blog', permanent: true },
+      // Archivi WordPress ancora con impressioni in Search Console (controllo 25/12/2026)
+      { source: '/gallery', destination: '/chi-siamo', permanent: true },
+      { source: '/gallery/:path*', destination: '/chi-siamo', permanent: true },
+      { source: '/tag/:path*', destination: '/blog', permanent: true },
+      { source: '/events', destination: '/palestra', permanent: true },
+      { source: '/events/:path*', destination: '/palestra', permanent: true },
+      { source: '/event/:path*', destination: '/palestra', permanent: true },
+      { source: '/workout_entries/:path*', destination: '/servizi', permanent: true },
 
       // ---------- NOTE ----------
       // I PDF in /wp-content/uploads/* NON hanno redirect:
