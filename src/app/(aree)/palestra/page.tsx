@@ -52,7 +52,7 @@ const modalita = [
   {
     n: "03",
     title: "Mini group",
-    text: "In due o tre, con lo stesso trainer. Costa meno dell'individuale e mantiene la correzione su ogni esercizio.",
+    text: "Da 3 a 5 persone, con lo stesso trainer. Costa meno dell'individuale e mantiene la correzione su ogni esercizio.",
     link: { href: "/servizi/mini-group-training", label: "Come funziona" },
   },
   {
@@ -221,6 +221,12 @@ export default function PalestraPage() {
                 I corsi si tengono in tre sale, dimensionate per gruppi
                 contenuti. La più grande ha i macchinari e gli attrezzi per il
                 lavoro a corpo libero, che puoi usare anche a ingresso libero.
+              </p>
+              {/* Carlo, 28/12/2026: la saletta è in più rispetto alle tre sale. */}
+              <p className="mt-4 max-w-[46ch] text-ink-soft">
+                In più c&apos;è una saletta per il personal training. Le
+                sessioni con il trainer si possono fare anche in tutte le altre
+                sale.
               </p>
               <p className="mt-4 max-w-[46ch] text-ink-soft">
                 Per il Reformer c&apos;è lo{" "}

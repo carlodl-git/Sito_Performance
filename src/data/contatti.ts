@@ -48,7 +48,7 @@ export const contatti = {
    * WhatsApp (Carlo, 22/10/2026). Per questo è una frase e non una
    * tabella.
    *
-   * ⚠️ DA CONFERMARE COL CENTRO. Questi valori sono ripresi dal
+   * CONFERMATI DA CARLO il 28/12/2026. Questi valori erano ripresi dal
    * WordPress in produzione (letto il 01/09/2026), che è la fonte più
    * aggiornata disponibile. I precedenti (7:00–22:00, Sab 8:00–18:00)
    * non corrispondevano a niente di pubblicato e mandavano gente davanti

@@ -205,17 +205,17 @@ export const services: Service[] = [
     slug: "piscina",
     title: "Piscina (mesi estivi)",
     shortDescription:
-      "Piscina esterna aperta nei mesi estivi (giugno–settembre): nuoto libero, AcquaGym e relax dopo l'allenamento, in un'oasi di verde all'interno del Golf Club.",
+      "Piscina esterna aperta nei mesi estivi (giugno–agosto): nuoto libero, AcquaGym e relax dopo l'allenamento, in un'oasi di verde all'interno del Golf Club.",
     category: "Discipline",
     intro:
       "Nei mesi estivi il Performance Center mette a disposizione la piscina esterna del Golf Club della Montecchia: uno spazio per nuoto libero, sessioni di AcquaGym e momenti di relax tra una sessione di allenamento e l'altra.",
     body: [
-      "La piscina è aperta tipicamente da giugno a settembre, in base alla stagione e alle condizioni meteo. Accessibile ai soci e a chi frequenta i corsi del centro, è ideale per integrare l'allenamento con un'attività a basso impatto articolare oppure semplicemente per godersi una pausa all'aria aperta.",
+      "La piscina è aperta da giugno ad agosto, in base alla stagione e alle condizioni meteo. Accessibile ai soci e a chi frequenta i corsi del centro, è ideale per integrare l'allenamento con un'attività a basso impatto articolare oppure semplicemente per godersi una pausa all'aria aperta.",
       "Durante la stagione organizziamo sessioni di AcquaGym in piscina: allenamento in acqua condotto da istruttore, divertente, adatto a tutti i livelli e particolarmente indicato per chi cerca tonificazione e mobilità senza sovraccarichi.",
       "Per orari, condizioni di accesso e calendario corsi acqua chiedi in reception o contattaci.",
     ],
     benefits: [
-      "Aperta nei mesi estivi (giugno–settembre)",
+      "Aperta nei mesi estivi (giugno–agosto)",
       "Nuoto libero a basso impatto articolare",
       "Sessioni di AcquaGym con istruttore",
       "Ambiente immerso nel verde del Golf Club",

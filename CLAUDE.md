@@ -140,7 +140,7 @@ pagina: sono i due controlli che hanno pescato più errori.
    L'area Salute non ha foto degli studi (l'hero è tipografico di
    proposito: la vecchia immagine era uno stock di massaggio con oli).
    Cercare `TODO FOTO` nel codice.
-2. **Orari da confermare col centro.** Quelli in `contatti.ts` sono
+2. **Orari confermati da Carlo il 28/12/2026.** Quelli in `contatti.ts` sono
    ripresi dal WordPress in produzione (palestra 7.30-21, sab 7.30-16;
    segreteria lun-gio 9.30-16, ven 9.30-15.30): vanno confermati. Da
    decidere anche se pubblicare il secondo numero (+39 049 8055550, sul

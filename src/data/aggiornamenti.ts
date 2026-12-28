@@ -15,6 +15,7 @@ const AGGIORNATE: Record<string, string> = {
   "/palestra": "2026-12-28",
   "/pilates": "2026-12-28",
   "/contatti": "2026-12-28",
+  "/servizi/piscina": "2026-12-28",
 };
 
 export function aggiornataIl(percorso: string): string {
