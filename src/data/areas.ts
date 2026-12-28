@@ -66,13 +66,9 @@ export const areaMeta: Record<Area, AreaMeta> = {
     tagline: "Individuale, mini gruppo da 3 o circuito fino a 6",
     blurb:
       "Uno studio dedicato al Pilates sul Reformer: lavoro di precisione su forza profonda, mobilità e postura, seguito da vicino dall'istruttrice. A calendario anche Pilates Matwork e yoga.",
-    // TODO FOTO: non esiste ancora una foto del Reformer né dello studio.
-    // Questa è una lezione all'aperto sul prato del club: è una foto vera,
-    // ma non è il Pilates. L'alt dice quello che si vede, non quello che
-    // vorremmo si vedesse. Sostituire appena arrivano le foto dello studio.
     image: {
-      src: "/images/yoga-prato.jpg",
-      alt: "Lezione all'aperto sul prato del Golf Club della Montecchia",
+      src: "/images/reformer-hero.jpg",
+      alt: "Allungamento laterale sul Reformer nello studio Pilates",
     },
     whatsapp: "Ciao! Vorrei informazioni sul Pilates Studio Reformer",
   },

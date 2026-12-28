@@ -134,8 +134,8 @@ pagina: sono i due controlli che hanno pescato più errori.
 
 ## Cosa manca (in ordine di peso)
 
-1. **Foto.** Non esiste nessuna foto del Reformer né dello studio Pilates:
-   la pagina usa lezioni di yoga all'aperto, vere ma di un'altra attività.
+1. **Foto.** Mancano Springboard e Pilates Matwork (il Matwork usa una
+   lezione di yoga sul prato). Reformer e yoga in sala: fatte (28/12/2026).
    L'area Salute non ha foto degli studi (l'hero è tipografico di
    proposito: la vecchia immagine era uno stock di massaggio con oli).
    Cercare `TODO FOTO` nel codice.

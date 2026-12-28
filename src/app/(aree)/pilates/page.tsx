@@ -16,9 +16,8 @@ import { SchemaArea } from "@/components/seo/DatiStrutturati";
 // L'ordine della pagina segue chi arriva da Instagram e non è mai
 // venuto: come si comincia, quanto costa, quando, e solo dopo il metodo.
 // Chi è già convinto trova l'orario al terzo blocco.
-// TODO FOTO: nessuna foto dello studio né del Reformer. Le due immagini
-// di questa pagina sono lezioni all'aperto sul prato del club: vere, ma
-// non sono il Pilates. Sono il primo asset da sostituire.
+// TODO FOTO: mancano lo Springboard e il Matwork (che usa una lezione
+// di yoga sul prato). Le foto del Reformer sono dello studio.
 
 const meta = areaMeta.pilates;
 
@@ -39,7 +38,7 @@ export const metadata: Metadata = {
     siteName: "Pilates Studio Reformer alla Montecchia",
     locale: "it_IT",
     type: "website",
-    images: ["/images/yoga-prato.jpg"],
+    images: ["/images/reformer-hero.jpg"],
   },
 };
 
@@ -85,16 +84,22 @@ const lezioni = [
   {
     name: "Individuale",
     who: "Una persona, un'istruttrice",
+    image: "/images/reformer-individuale.jpg",
+    alt: "L'istruttrice guida la gamba di un'allieva sul Reformer",
     text: "La lezione è costruita sul tuo corpo: obiettivi, storia, eventuali limitazioni. Per chi vuole tutta l'attenzione dell'istruttrice.",
   },
   {
     name: "Mini gruppo",
     who: "Massimo 3 persone",
+    image: "/images/reformer-mini-gruppo.jpg",
+    alt: "Più allieve sul Reformer, seguite dall'istruttrice",
     text: "Lezione sul Reformer in tre al massimo: l'istruttrice corregge ognuno su ogni esercizio, e il gruppo dà ritmo alla lezione.",
   },
   {
     name: "Circuito",
     who: "Massimo 6 persone",
+    image: "/images/reformer-cinghie.jpg",
+    alt: "Esercizio con le cinghie sul Reformer",
     text: "Reformer, Springboard e altri attrezzi in circuito, per vivere il Pilates a 360 gradi. Si cambia stazione e si lavora sul corpo da più lati.",
   },
 ];
@@ -105,12 +110,16 @@ const tappetino = [
     name: "Pilates Matwork",
     corso: "Pilates Matwork",
     slug: "pilates",
+    image: "/images/yoga-prato.jpg",
+    alt: "Lezione sul prato del Golf Club della Montecchia",
     text: "Il Pilates a corpo libero, in gruppo. Gli stessi principi del Reformer, controllo, respiro e precisione, usando il peso del proprio corpo.",
   },
   {
     name: "Yoga",
     corso: "Hatha Yoga",
     slug: "yoga",
+    image: "/images/yoga-sala.jpg",
+    alt: "Yoga in sala: posizione seduta, con campane tibetane e lampade di sale",
     text: "Hatha Yoga in gruppo: respiro, postura e consapevolezza. Lavora su flessibilità, equilibrio e gestione dello stress. Adatto a tutti i livelli.",
   },
 ];
@@ -188,8 +197,17 @@ export default function StudioPilatesPage() {
             {lezioni.map((l) => {
               const listino = listinoReformer.find((x) => x.chi === l.who);
               return (
-                <div key={l.name} className="border-t border-line pt-7">
-                  <h3 className="heading-sub">{l.name}</h3>
+                <div key={l.name}>
+                  <div className="relative aspect-[4/3] overflow-hidden bg-paper">
+                    <Image
+                      src={l.image}
+                      alt={l.alt}
+                      fill
+                      className="object-cover"
+                      sizes="(max-width: 1024px) 100vw, 33vw"
+                    />
+                  </div>
+                  <h3 className="heading-sub mt-7">{l.name}</h3>
                   <p className="eyebrow mt-3">{l.who}</p>
                   <p className="mt-5 text-[0.95rem] leading-relaxed text-ink-soft">
                     {l.text}
@@ -240,8 +258,17 @@ export default function StudioPilatesPage() {
           />
           <div className="mt-14 grid gap-x-8 gap-y-12 md:grid-cols-2">
             {tappetino.map((t) => (
-              <div key={t.name} className="border-t border-line pt-7">
-                <h3 className="heading-sub">{t.name}</h3>
+              <div key={t.name}>
+                <div className="relative aspect-square overflow-hidden bg-paper-alt">
+                  <Image
+                    src={t.image}
+                    alt={t.alt}
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                  />
+                </div>
+                <h3 className="heading-sub mt-7">{t.name}</h3>
                 <p className="mt-3 text-sm font-medium text-area">
                   {orariDi(t.corso)}
                 </p>
@@ -290,8 +317,8 @@ export default function StudioPilatesPage() {
 
       <section className="relative h-[45vh] min-h-[320px] w-full overflow-hidden sm:h-[60vh]">
         <Image
-          src="/images/yoga-esterno.jpg"
-          alt="Lezione di gruppo sul prato del Golf Club della Montecchia"
+          src="/images/reformer-allungamento.jpg"
+          alt="Allungamento laterale sul Reformer"
           fill
           sizes="100vw"
           className="object-cover"
@@ -301,10 +328,21 @@ export default function StudioPilatesPage() {
       {/* Il metodo, aperto dal manifesto */}
       <section id="metodo" className="section-padding scroll-mt-24">
         <div className="container-narrow">
-          <p className="manifesto mb-20">
-            Non è ginnastica veloce. È un lavoro paziente sul modo in cui stai
-            in piedi, respiri e ti muovi, che poi si sente in tutto il resto.
-          </p>
+          <div className="mb-20 grid items-center gap-10 md:grid-cols-[1.4fr_1fr] md:gap-16">
+            <p className="manifesto">
+              Non è ginnastica veloce. È un lavoro paziente sul modo in cui stai
+              in piedi, respiri e ti muovi, che poi si sente in tutto il resto.
+            </p>
+            <div className="relative aspect-[4/5] overflow-hidden bg-paper-alt">
+              <Image
+                src="/images/reformer-verticale.jpg"
+                alt="Lavoro con le cinghie sul Reformer, nello studio"
+                fill
+                className="object-cover"
+                sizes="(max-width: 768px) 100vw, 40vw"
+              />
+            </div>
+          </div>
           <SectionHeading eyebrow="Il metodo" title="Perché il Reformer" />
 
           <div className="mt-14">

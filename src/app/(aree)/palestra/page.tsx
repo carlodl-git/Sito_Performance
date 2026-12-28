@@ -93,7 +93,9 @@ const corsi = [
     slug: "yoga",
     desc: "Pratica che unisce respiro, postura e consapevolezza. Lavora su flessibilità, equilibrio e gestione dello stress. Adatta a tutti i livelli, anche all'aperto nei mesi caldi.",
     istruttore: "chiara-destro",
-    image: "/images/yoga-esterno.jpg",
+    image: "/images/yoga-sala.jpg",
+    alt: "Yoga in sala: posizione seduta, con campane tibetane e lampade di sale",
+    verticale: true,
   },
   {
     name: "Group Training",
@@ -271,7 +273,9 @@ export default function PalestraPage() {
                 className="grid items-center gap-8 border-t border-line pt-10 lg:grid-cols-2 lg:gap-16"
               >
                 <div
-                  className={`relative aspect-[16/10] overflow-hidden bg-paper ${
+                  className={`relative overflow-hidden bg-paper ${
+                    course.verticale ? "aspect-[4/5]" : "aspect-[16/10]"
+                  } ${
                     i % 2 === 1 ? "lg:order-2" : ""
                   }`}
                 >
