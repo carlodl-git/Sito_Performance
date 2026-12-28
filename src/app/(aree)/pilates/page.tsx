@@ -26,14 +26,14 @@ export const metadata: Metadata = {
     absolute: "Pilates Studio Reformer a Selvazzano Dentro (Padova)",
   },
   description:
-    "Pilates Studio Reformer alla Montecchia: lezioni individuali, mini gruppi da 3 e circuito fino a 6. A calendario anche Pilates Matwork e yoga. Selvazzano Dentro, Padova.",
+    "Pilates Studio Reformer alla Montecchia: lezioni individuali, Reformer Focus in mini gruppo da 3 e Reformer & Wall fino a 6. A calendario anche Pilates Matwork e yoga. Selvazzano Dentro, Padova.",
   alternates: {
     canonical: "https://www.montecchiaperformancecenter.it/pilates",
   },
   openGraph: {
     title: "Pilates Studio Reformer alla Montecchia",
     description:
-      "Pilates sul Reformer: individuale, mini gruppo da 3 e circuito fino a 6. Anche Matwork e yoga. Selvazzano Dentro, Padova.",
+      "Pilates sul Reformer: individuale, Reformer Focus in 3 e Reformer & Wall fino a 6. Anche Matwork e yoga. Selvazzano Dentro, Padova.",
     url: "https://www.montecchiaperformancecenter.it/pilates",
     siteName: "Pilates Studio Reformer alla Montecchia",
     locale: "it_IT",
@@ -75,7 +75,7 @@ const passi = [
   {
     n: "03",
     title: "Scegli come continuare",
-    text: `Mini gruppo o circuito, a lezione singola o a pacchetto. Con i pacchetti la lezione scende fino a ${euro(reformerDaPerLezione)}.`,
+    text: `Reformer Focus o Reformer & Wall, a lezione singola o a pacchetto. Con i pacchetti la lezione scende fino a ${euro(reformerDaPerLezione)}.`,
   },
 ];
 
@@ -84,23 +84,23 @@ const lezioni = [
   {
     name: "Individuale",
     who: "Una persona, un'istruttrice",
-    image: "/images/reformer-individuale.jpg",
-    alt: "L'istruttrice guida la gamba di un'allieva sul Reformer",
+    image: "/images/reformer-cinghie.jpg",
+    alt: "Esercizio con le cinghie sul Reformer",
     text: "La lezione è costruita sul tuo corpo: obiettivi, storia, eventuali limitazioni. Per chi vuole tutta l'attenzione dell'istruttrice.",
   },
   {
-    name: "Mini gruppo",
-    who: "Massimo 3 persone",
+    name: "Reformer Focus",
+    who: "Mini gruppo da 3 persone",
     image: "/images/reformer-mini-gruppo.jpg",
     alt: "Più allieve sul Reformer, seguite dall'istruttrice",
     text: "Lezione sul Reformer in tre al massimo: l'istruttrice corregge ognuno su ogni esercizio, e il gruppo dà ritmo alla lezione.",
   },
   {
-    name: "Circuito",
-    who: "Massimo 6 persone",
-    image: "/images/reformer-cinghie.jpg",
-    alt: "Esercizio con le cinghie sul Reformer",
-    text: "Reformer, Springboard e altri attrezzi in circuito, per vivere il Pilates a 360 gradi. Si cambia stazione e si lavora sul corpo da più lati.",
+    name: "Reformer & Wall",
+    who: "Reformer a 360 gradi, gruppi da massimo 6",
+    image: "/images/reformer-individuale.jpg",
+    alt: "L'istruttrice guida la gamba di un'allieva sul Reformer",
+    text: "Reformer, Springboard e altri attrezzi in circuito: si cambia stazione e si lavora sul corpo da più lati.",
   },
 ];
 
@@ -143,7 +143,7 @@ export default function StudioPilatesPage() {
       <PageHero
         full
         title={meta.label}
-        intro={`Uno studio dedicato al Pilates sul Reformer. Lezioni individuali, in mini gruppo da 3 e in circuito fino a 6, sempre con un'istruttrice accanto. Da ${euro(reformerDaPerLezione)} a lezione. E sul tappetino, Pilates Matwork e yoga.`}
+        intro={`Uno studio dedicato al Pilates sul Reformer. Lezioni individuali, Reformer Focus in mini gruppo da 3 e Reformer & Wall fino a 6, sempre con un'istruttrice accanto. Da ${euro(reformerDaPerLezione)} a lezione. E sul tappetino, Pilates Matwork e yoga.`}
         image={meta.image}
       >
         <div className="flex flex-wrap gap-4">
@@ -184,7 +184,7 @@ export default function StudioPilatesPage() {
       </section>
 
       {/* Le lezioni e i prezzi: prima dell'orario, perché l'orario usa i
-          nomi "mini gruppo" e "circuito" e qui si spiega cosa sono. */}
+          nomi "Reformer Focus" e "Reformer & Wall" e qui si spiega cosa sono. */}
       <section id="prezzi" className="section-padding scroll-mt-24 bg-area-tint">
         <div className="container-narrow">
           <SectionHeading
@@ -195,7 +195,7 @@ export default function StudioPilatesPage() {
 
           <div className="mt-14 grid gap-x-8 gap-y-12 lg:grid-cols-3">
             {lezioni.map((l) => {
-              const listino = listinoReformer.find((x) => x.chi === l.who);
+              const listino = listinoReformer.find((x) => x.nome === l.name);
               return (
                 <div key={l.name}>
                   <div className="relative aspect-[4/3] overflow-hidden bg-paper">
@@ -290,7 +290,7 @@ export default function StudioPilatesPage() {
 
       {/* ============================================================
           IL PILATES A CALENDARIO
-          Mini gruppo e circuito dallo studio, Matwork e yoga dalla sala
+          Reformer Focus e Reformer & Wall dallo studio, Matwork e yoga dalla sala
           corsi: un calendario solo, perché chi cerca "Pilates" non sa
           (e non deve sapere) in quale sala si fa. I dati sono in
           data/courses.ts, `schedulePilates`.
@@ -303,7 +303,7 @@ export default function StudioPilatesPage() {
           <SectionHeading
             eyebrow="Calendario"
             title="Orario delle lezioni"
-            intro="Stagione 2026/2027: mini gruppi sul Reformer (massimo 3), circuito con Reformer, Springboard e altri attrezzi (massimo 6), Pilates Matwork e yoga. Le lezioni individuali si concordano volta per volta, sull'agenda dell'istruttrice."
+            intro="Stagione 2026/2027: Reformer Focus (mini gruppo da 3), Reformer & Wall con Reformer, Springboard e altri attrezzi (massimo 6), Pilates Matwork e yoga. Le lezioni individuali si concordano volta per volta, sull'agenda dell'istruttrice."
           />
           <div className="mt-12">
             <CourseTimetable calendario={schedulePilates} />
@@ -403,7 +403,7 @@ export default function StudioPilatesPage() {
           </h2>
           <p className="mx-auto mt-6 max-w-lg text-white/70">
             Fissiamo la prima lezione di valutazione e scegliamo insieme il
-            formato giusto: individuale, in mini gruppo o in circuito.
+            formato giusto: individuale, Reformer Focus o Reformer &amp; Wall.
           </p>
           <div className="mt-10 flex flex-wrap justify-center gap-4">
             <WhatsAppButton message={meta.whatsapp} variant="light">

@@ -63,7 +63,7 @@ export const areaMeta: Record<Area, AreaMeta> = {
     label: "Pilates Studio Reformer",
     navLabel: "Pilates",
     href: "/pilates",
-    tagline: "Individuale, mini gruppo da 3 o circuito fino a 6",
+    tagline: "Individuale, Reformer Focus in 3 o Reformer & Wall fino a 6",
     blurb:
       "Uno studio dedicato al Pilates sul Reformer: lavoro di precisione su forza profonda, mobilità e postura, seguito da vicino dall'istruttrice. A calendario anche Pilates Matwork e yoga.",
     image: {

@@ -24,8 +24,8 @@ export const faqPilates: Domanda[] = [
     r: "Sì, non c'è un livello di ingresso. Alla prima lezione l'istruttrice guarda come ti muovi e regola le molle del Reformer sul tuo corpo: si parte da lì.",
   },
   {
-    d: "Che differenza c'è tra mini gruppo e circuito?",
-    r: "Nel mini gruppo siete al massimo in tre, tutti sul Reformer, e l'istruttrice corregge ognuno su ogni esercizio. Nel circuito siete al massimo in sei e si gira tra Reformer, Springboard e altri attrezzi.",
+    d: "Che differenza c'è tra Reformer Focus e Reformer & Wall?",
+    r: "Reformer Focus è il mini gruppo: siete al massimo in tre, tutti sul Reformer, e l'istruttrice corregge ognuno su ogni esercizio. In Reformer & Wall siete al massimo in sei e si gira tra Reformer, Springboard e altri attrezzi.",
   },
   {
     d: "Fate anche Pilates Matwork e yoga?",

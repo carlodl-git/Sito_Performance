@@ -143,8 +143,8 @@ export function istruttoriDi(corso: string): string | undefined {
    `schedule`, e `schedulePilates` lo riprende da lì.
    ============================================================ */
 
-const R = "Mini gruppo Reformer";
-const C = "Circuito Pilates";
+const R = "Reformer Focus";
+const C = "Reformer & Wall";
 
 const scheduleReformer: ScheduleRow[] = [
   { start: "08:00", courses: [null, null, C, null, null, null, null] },
@@ -221,11 +221,11 @@ export const famiglie: Record<Famiglia, { label: string; descrizione: string }> 
     descrizione: "Pilates a corpo libero, sul tappetino.",
   },
   reformer: {
-    label: "Mini gruppo · max 3",
+    label: "Reformer Focus · max 3",
     descrizione: "Lezione sul Reformer, al massimo 3 persone.",
   },
   "circuito-reformer": {
-    label: "Circuito · max 6",
+    label: "Reformer & Wall · max 6",
     descrizione:
       "Reformer, Springboard e altri attrezzi in circuito, al massimo 6 persone.",
   },

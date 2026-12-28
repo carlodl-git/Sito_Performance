@@ -24,9 +24,10 @@ export type Listino = {
   pacchetti: Pacchetto[];
 };
 
+/** `nome` deve coincidere col nome della lezione nella pagina Pilates. */
 export const listinoReformer: Listino[] = [
   {
-    nome: "Mini gruppo Reformer",
+    nome: "Reformer Focus",
     chi: "Massimo 3 persone",
     pacchetti: [
       { lezioni: 1, prezzo: 35 },
@@ -36,7 +37,7 @@ export const listinoReformer: Listino[] = [
     ],
   },
   {
-    nome: "Circuito Reformer e Springboard",
+    nome: "Reformer & Wall",
     chi: "Massimo 6 persone",
     pacchetti: [
       { lezioni: 1, prezzo: 30 },

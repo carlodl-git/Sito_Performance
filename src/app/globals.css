@@ -90,7 +90,7 @@
     --famiglia: 138 98 52; /* #8A6234, ottone */
     --famiglia-tint: 243 237 227; /* #F3EDE3 */
   }
-  /* Le tre famiglie del Pilates: Matwork, mini gruppo e circuito.
+  /* Le tre famiglie del Pilates: Matwork, Reformer Focus, Reformer & Wall.
      Nel calendario della pagina Pilates stanno da sole, e il Matwork
      ha un colore suo invece del salvia, che lì è dello yoga. */
   [data-famiglia="matwork"] {
