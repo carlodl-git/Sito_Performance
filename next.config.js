@@ -1,3 +1,5 @@
+const orariVecchi = require('./orari-vecchi');
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   // Disabilita il redirect automatico Next.js per il trailing slash:
@@ -20,6 +22,9 @@ const nextConfig = {
   // ============================================================
   async redirects() {
     return [
+      // ---------- VECCHI ORARI IN PDF ----------
+      ...orariVecchi.map((source) => ({ source, destination: '/palestra', permanent: true })),
+
       // ---------- PAGINE PRINCIPALI ----------
       // /about/ → /chi-siamo (allineamento naming italiano)
       { source: '/about', destination: '/chi-siamo', permanent: true },
@@ -200,7 +205,7 @@ const nextConfig = {
       { source: '/gallery_entries/:path*', destination: '/chi-siamo', permanent: true },
 
       // ---------- NOTE ----------
-      // I PDF in /wp-content/uploads/* NON hanno redirect:
+      // Gli altri PDF in /wp-content/uploads/* NON hanno redirect:
       //   sono copiati con path identica in /public/wp-content/uploads/.
       //
       // Le pagine /events/*, /tag/*, /shop/*, /event/* NON hanno redirect:
