@@ -137,9 +137,10 @@ export function istruttoriDi(corso: string): string | undefined {
 
 /* ============================================================
    LO STUDIO REFORMER
-   Le lezioni sul Reformer, dal gestionale delle prenotazioni
-   (settimana 26/10–1/11/2026). Il gestionale non mostra la durata,
-   quindi qui c'è solo l'inizio. Il Matwork non sta qui: è già in
+   Le lezioni sul Reformer pubblicate su Bookyway, cioè visibili ai
+   clienti (letto il 28/12/2026, settimane dall'11/01 al 06/02/2027).
+   Le lezioni nascoste (grigie nel pannello) non vanno riportate: il
+   modello base ne ha molte di più. Qui c'è solo l'inizio. Il Matwork non sta qui: è già in
    `schedule`, e `schedulePilates` lo riprende da lì.
    ============================================================ */
 
@@ -147,18 +148,13 @@ const R = "Reformer Focus";
 const C = "Reformer & Wall";
 
 const scheduleReformer: ScheduleRow[] = [
-  { start: "08:00", courses: [null, null, C, null, null, null, null] },
-  { start: "09:00", courses: [C, C, R, C, null, null, null] },
-  { start: "10:00", courses: [R, R, C, R, C, R, null] },
-  { start: "11:00", courses: [C, C, null, C, R, R, null] },
-  { start: "12:00", courses: [R, R, R, R, C, R, null] },
-  { start: "13:10", courses: [R, null, R, null, R, null, null] },
-  { start: "14:00", courses: [C, null, R, null, null, null, null] },
+  { start: "09:00", courses: [C, null, null, C, null, null, null] },
+  { start: "10:00", courses: [null, null, null, null, null, R, null] },
+  { start: "11:00", courses: [C, null, null, null, null, R, null] },
+  { start: "12:00", courses: [null, null, null, null, null, R, null] },
   { start: "15:00", courses: [null, null, R, null, null, null, null] },
-  { start: "17:00", courses: [C, null, null, null, null, null, null] },
-  { start: "18:00", courses: [R, null, null, null, null, null, null] },
-  { start: "18:15", courses: [null, null, R, null, null, null, null] },
-  { start: "19:15", courses: [null, null, C, null, null, null, null] },
+  { start: "18:00", courses: [null, null, R, null, null, null, null] },
+  { start: "19:15", courses: [null, null, R, null, null, null, null] },
 ];
 
 /** I corsi sul tappetino mostrati anche nella pagina Pilates. */
