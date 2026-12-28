@@ -221,9 +221,9 @@ export default function StudioPilatesPage() {
                         >
                           <dt className="text-ink-soft">
                             {p.lezioni === 1 ? "Lezione singola" : `${p.lezioni} lezioni`}
-                            {p.validitaMesi && (
+                            {p.lezioni > 1 && (
                               <span className="block text-xs text-muted">
-                                {euro(Math.round(p.prezzo / p.lezioni))} a lezione · entro {p.validitaMesi} mesi
+                                {euro(Math.round(p.prezzo / p.lezioni))} a lezione
                               </span>
                             )}
                           </dt>
