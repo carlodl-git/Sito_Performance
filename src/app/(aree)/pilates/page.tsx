@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     absolute: "Pilates Studio Reformer a Selvazzano Dentro (Padova)",
   },
   description:
-    "Pilates Studio Reformer alla Montecchia: lezioni individuali, Reformer Focus in mini gruppo da 3 e Reformer & Wall fino a 6. A calendario anche Pilates Matwork e yoga. Selvazzano Dentro, Padova.",
+    "Pilates Reformer a Selvazzano Dentro (Padova): lezioni individuali, in mini gruppo da 3 o in gruppi fino a 6. Anche Pilates Matwork e yoga.",
   alternates: {
     canonical: "https://www.montecchiaperformancecenter.it/pilates",
   },

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { titolo } from "@/lib/titoli";
 import { servicesByArea } from "@/data/services";
 import { teamByArea } from "@/data/team";
 import { PageHero } from "@/components/ui/PageHero";
@@ -12,7 +13,7 @@ import { SchemaArea } from "@/components/seo/DatiStrutturati";
 const meta = areaMeta.salute;
 
 export const metadata: Metadata = {
-  title: "Fisioterapia e Osteopatia a Padova (Selvazzano)",
+  title: titolo("Fisioterapia e Osteopatia a Padova (Selvazzano)"),
   description:
     "Area Salute e Benessere del Montecchia Performance Center: fisioterapia, osteopatia, nutrizione e shiatsu. Selvazzano Dentro, Padova.",
   alternates: {

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
+import { titolo } from "@/lib/titoli";
 import { servicesByArea } from "@/data/services";
 import { PageHero } from "@/components/ui/PageHero";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -16,9 +17,9 @@ import { SchemaArea } from "@/components/seo/DatiStrutturati";
 const meta = areaMeta.palestra;
 
 export const metadata: Metadata = {
-  title: "Palestra e corsi a Padova (Selvazzano)",
+  title: titolo("Palestra e corsi a Padova (Selvazzano)"),
   description:
-    "Palestra al Golf Club della Montecchia: corsi di gruppo, Pilates Matwork, yoga, personal training e ingresso libero con uso degli attrezzi. A Selvazzano Dentro, tra Padova e Abano Terme.",
+    "Corsi di gruppo, Pilates Matwork, yoga, personal training e ingresso libero. Palestra a Selvazzano Dentro, tra Padova e Abano Terme.",
   alternates: {
     canonical: "https://www.montecchiaperformancecenter.it/palestra",
   },

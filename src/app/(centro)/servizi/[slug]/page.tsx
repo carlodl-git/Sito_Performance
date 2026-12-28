@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { titolo, descrizione } from "@/lib/titoli";
 import {
   getService,
   getAllServiceSlugs,
@@ -28,10 +29,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   const title = `${service.title} a Padova (Selvazzano)`;
-  const description = service.shortDescription.slice(0, 155);
+  const description = descrizione(service.shortDescription);
 
   return {
-    title,
+    title: titolo(title),
     description,
     openGraph: {
       title,

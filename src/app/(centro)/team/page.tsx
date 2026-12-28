@@ -9,7 +9,7 @@ import { PersonCard } from "@/components/ui/PersonCard";
 export const metadata: Metadata = {
   title: "Il Team",
   description:
-    "Oltre 13 professionisti tra trainer, maestri di golf, nutrizionisti e specialisti del benessere al servizio della tua performance. Scopri il team del Montecchia Performance Center.",
+    "Trainer, maestri di golf, nutrizionisti e specialisti del benessere: scopri i professionisti del Montecchia Performance Center.",
   alternates: {
     canonical: "https://www.montecchiaperformancecenter.it/team",
   },

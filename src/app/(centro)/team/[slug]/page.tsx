@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { titolo, descrizione } from "@/lib/titoli";
 import { getTeamMember, getAllTeamSlugs, team } from "@/data/team";
 import { PageHero } from "@/components/ui/PageHero";
 
@@ -20,10 +21,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   const title = `${member.name}, ${member.role}`;
-  const description = member.shortDescription.slice(0, 155);
+  const description = descrizione(member.shortDescription);
 
   return {
-    title,
+    title: titolo(title),
     description,
     openGraph: {
       title,

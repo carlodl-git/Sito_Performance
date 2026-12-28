@@ -3,12 +3,11 @@ import { team } from "@/data/team";
 import { services } from "@/data/services";
 import { blogPosts } from "@/data/blog";
 import { allAreas } from "@/data/areas";
+import { aggiornataIl } from "@/data/aggiornamenti";
 
 const BASE_URL = "https://www.montecchiaperformancecenter.it";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
-
   // Pagine statiche principali
   const staticPages: MetadataRoute.Sitemap = [
     {
@@ -16,7 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       // questa forma, e sitemap e canonical devono indicare la stessa
       // URL o Google le considera due pagine.
       url: BASE_URL,
-      lastModified: now,
+      lastModified: aggiornataIl("/"),
       changeFrequency: "weekly",
       priority: 1.0,
     },
@@ -24,49 +23,49 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // lascia indietro la sitemap.
     ...allAreas.map((a) => ({
       url: `${BASE_URL}${a.href}`,
-      lastModified: now,
+      lastModified: aggiornataIl(a.href),
       changeFrequency: "monthly" as const,
       priority: 0.9,
     })),
     {
       url: `${BASE_URL}/servizi`,
-      lastModified: now,
+      lastModified: aggiornataIl("/servizi"),
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: `${BASE_URL}/team`,
-      lastModified: now,
+      lastModified: aggiornataIl("/team"),
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: `${BASE_URL}/blog`,
-      lastModified: now,
+      lastModified: aggiornataIl("/blog"),
       changeFrequency: "weekly",
       priority: 0.7,
     },
     {
       url: `${BASE_URL}/chi-siamo`,
-      lastModified: now,
+      lastModified: aggiornataIl("/chi-siamo"),
       changeFrequency: "yearly",
       priority: 0.6,
     },
     {
       url: `${BASE_URL}/contatti`,
-      lastModified: now,
+      lastModified: aggiornataIl("/contatti"),
       changeFrequency: "yearly",
       priority: 0.6,
     },
     {
       url: `${BASE_URL}/privacy-policy`,
-      lastModified: now,
+      lastModified: aggiornataIl("/privacy-policy"),
       changeFrequency: "yearly",
       priority: 0.3,
     },
     {
       url: `${BASE_URL}/cookie-policy`,
-      lastModified: now,
+      lastModified: aggiornataIl("/cookie-policy"),
       changeFrequency: "yearly",
       priority: 0.3,
     },
@@ -75,7 +74,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Pagine team individuali
   const teamPages: MetadataRoute.Sitemap = team.map((m) => ({
     url: `${BASE_URL}/team/${m.slug}`,
-    lastModified: now,
+    lastModified: aggiornataIl(`/team/${m.slug}`),
     changeFrequency: "monthly" as const,
     priority: 0.7,
   }));
@@ -83,7 +82,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Pagine servizi individuali
   const servicePages: MetadataRoute.Sitemap = services.map((s) => ({
     url: `${BASE_URL}/servizi/${s.slug}`,
-    lastModified: now,
+    lastModified: aggiornataIl(`/servizi/${s.slug}`),
     changeFrequency: "monthly" as const,
     priority: 0.7,
   }));

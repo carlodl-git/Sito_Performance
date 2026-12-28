@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
+import { titolo } from "@/lib/titoli";
 import { servicesByArea } from "@/data/services";
 import { teamByArea } from "@/data/team";
 import { PageHero } from "@/components/ui/PageHero";
@@ -14,7 +15,7 @@ import { SchemaArea } from "@/components/seo/DatiStrutturati";
 const meta = areaMeta.golf;
 
 export const metadata: Metadata = {
-  title: "Golf Indoor: simulatore golf a Padova",
+  title: titolo("Golf Indoor: simulatore golf a Padova"),
   description:
     "Simulatore golf indoor TrackMan al Golf Club della Montecchia. Lezioni con maestri PGA, analisi dello swing, fitting e golf fitness. Selvazzano Dentro, Padova.",
   alternates: {

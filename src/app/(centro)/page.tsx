@@ -12,10 +12,10 @@ import { SchemaCentro } from "@/components/seo/DatiStrutturati";
 export const metadata: Metadata = {
   title: {
     absolute:
-      "Montecchia Performance Center: palestra, Pilates Reformer, salute e Golf Indoor a Padova",
+      "Montecchia Performance Center: palestra, Pilates, golf a Padova",
   },
   description:
-    "Quattro aree in un unico centro al Golf Club della Montecchia: palestra con corsi di gruppo, Pilates Studio Reformer, Salute e Benessere e Golf Indoor. Selvazzano Dentro, tra Padova e Abano Terme.",
+    "Palestra e corsi, Pilates Reformer, salute e Golf Indoor al Golf Club della Montecchia. A Selvazzano Dentro, tra Padova e Abano Terme.",
   alternates: {
     canonical: "https://www.montecchiaperformancecenter.it/",
   },

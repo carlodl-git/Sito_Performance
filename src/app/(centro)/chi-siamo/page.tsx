@@ -6,7 +6,7 @@ import { PageHero } from "@/components/ui/PageHero";
 export const metadata: Metadata = {
   title: "Chi Siamo",
   description:
-    "Il Montecchia Performance Center è una struttura di performance e benessere all'interno del Golf Club della Montecchia (Padova). La nostra storia, la mission, la struttura.",
+    "Il centro di performance e benessere all'interno del Golf Club della Montecchia, a Padova. La nostra storia, la mission, la struttura.",
   alternates: {
     canonical: "https://www.montecchiaperformancecenter.it/chi-siamo",
   },

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { titolo, descrizione } from "@/lib/titoli";
 import { PageHero } from "@/components/ui/PageHero";
 import {
   getBlogPost,
@@ -22,11 +23,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return { title: "Articolo non trovato" };
   }
 
-  const title = `${post.title} | Blog`;
-  const description = post.excerpt.slice(0, 155);
+  const description = descrizione(post.excerpt);
 
   return {
-    title,
+    title: titolo(post.title),
     description,
     openGraph: {
       title: post.title,

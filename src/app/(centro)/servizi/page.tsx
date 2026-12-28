@@ -9,7 +9,7 @@ import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 export const metadata: Metadata = {
   title: "Tutte le attività e i servizi",
   description:
-    "L'indice completo del Montecchia Performance Center: corsi e personal training in palestra, Pilates Reformer, golf indoor, fisioterapia, osteopatia e nutrizione.",
+    "Tutte le attività del Montecchia Performance Center: corsi, personal training in palestra, Pilates Reformer, golf indoor, fisioterapia, osteopatia e nutrizione.",
   alternates: {
     canonical: "https://www.montecchiaperformancecenter.it/servizi",
   },
