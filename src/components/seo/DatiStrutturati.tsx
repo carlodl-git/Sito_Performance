@@ -51,7 +51,11 @@ const schemaCentro = {
     name: contatti.ragioneSociale,
     vatID: contatti.piva,
   },
-  areaServed: { "@type": "City", name: "Padova" },
+  areaServed: [
+    { "@type": "City", name: "Padova" },
+    { "@type": "City", name: "Selvazzano Dentro" },
+    { "@type": "City", name: "Abano Terme" },
+  ],
   openingHoursSpecification: orariApertura,
   sameAs: [contatti.facebook, contatti.instagram],
 };

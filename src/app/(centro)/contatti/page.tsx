@@ -61,6 +61,9 @@ export default function ContattiPage() {
                   <br />
                   {contatti.cap} {contatti.citta} ({contatti.provincia})
                 </p>
+                <p className="mt-3 text-ink-soft">
+                  Tra Padova e Abano Terme.
+                </p>
                 <p className="mt-6">
                   <a
                     href={`tel:${contatti.telefono}`}

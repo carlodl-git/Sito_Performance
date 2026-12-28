@@ -15,7 +15,7 @@ export const metadata: Metadata = {
       "Montecchia Performance Center: palestra, Pilates Reformer, salute e Golf Indoor a Padova",
   },
   description:
-    "Quattro aree in un unico centro al Golf Club della Montecchia: palestra con corsi di gruppo, Pilates Studio Reformer, Salute e Benessere e Golf Indoor. Selvazzano Dentro (Padova).",
+    "Quattro aree in un unico centro al Golf Club della Montecchia: palestra con corsi di gruppo, Pilates Studio Reformer, Salute e Benessere e Golf Indoor. Selvazzano Dentro, tra Padova e Abano Terme.",
   alternates: {
     canonical: "https://www.montecchiaperformancecenter.it/",
   },

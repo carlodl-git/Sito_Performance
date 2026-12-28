@@ -18,7 +18,7 @@ const meta = areaMeta.palestra;
 export const metadata: Metadata = {
   title: "Palestra e corsi a Padova (Selvazzano)",
   description:
-    "Palestra al Golf Club della Montecchia: corsi di gruppo, Pilates Matwork, yoga, personal training e ingresso libero con uso degli attrezzi. Orario 2026/27.",
+    "Palestra al Golf Club della Montecchia: corsi di gruppo, Pilates Matwork, yoga, personal training e ingresso libero con uso degli attrezzi. A Selvazzano Dentro, tra Padova e Abano Terme.",
   alternates: {
     canonical: "https://www.montecchiaperformancecenter.it/palestra",
   },
