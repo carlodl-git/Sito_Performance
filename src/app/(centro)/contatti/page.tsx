@@ -4,6 +4,7 @@ import { PageHero } from "@/components/ui/PageHero";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { MappaConsenso } from "@/components/cookie/MappaConsenso";
 import { SchemaCentro } from "@/components/seo/DatiStrutturati";
+import { AggiornatoIl } from "@/components/ui/AggiornatoIl";
 import { allAreas } from "@/data/areas";
 import { contatti, indirizzoBreve, mapsEmbed, mapsLink } from "@/data/contatti";
 
@@ -107,7 +108,7 @@ export default function ContattiPage() {
                   </p>
                 </div>
               </div>
-
+              <AggiornatoIl percorso="/contatti" cosa="Orari aggiornati" className="mt-6" />
 
               <div className="mt-10">
                 <MappaConsenso

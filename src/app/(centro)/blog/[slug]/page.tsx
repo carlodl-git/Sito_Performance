@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { JsonLd, SchemaPercorso, riferimentoCentro } from "@/components/seo/DatiStrutturati";
 import { titolo, descrizione } from "@/lib/titoli";
 import { PageHero } from "@/components/ui/PageHero";
 import {
@@ -67,15 +68,8 @@ export default async function BlogPostPage({ params }: Props) {
     headline: post.title,
     description: post.excerpt,
     datePublished: post.publishedAt,
-    author: {
-      "@type": "Organization",
-      name: "Montecchia Performance Center",
-    },
-    publisher: {
-      "@type": "Organization",
-      name: "Montecchia Performance Center",
-      url: "https://www.montecchiaperformancecenter.it/",
-    },
+    author: riferimentoCentro,
+    publisher: riferimentoCentro,
     mainEntityOfPage: {
       "@type": "WebPage",
       "@id": `https://www.montecchiaperformancecenter.it/blog/${post.slug}`,
@@ -84,9 +78,12 @@ export default async function BlogPostPage({ params }: Props) {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+      <JsonLd dati={articleSchema} />
+      <SchemaPercorso
+        passi={[
+          { nome: "Blog", url: "/blog" },
+          { nome: post.title, url: `/blog/${post.slug}` },
+        ]}
       />
 
       <PageHero

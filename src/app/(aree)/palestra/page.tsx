@@ -12,7 +12,8 @@ import { contatti } from "@/data/contatti";
 import { getTeamMember } from "@/data/team";
 import { faqPalestra } from "@/data/faq";
 import { DomandeFrequenti } from "@/components/ui/DomandeFrequenti";
-import { SchemaArea } from "@/components/seo/DatiStrutturati";
+import { SchemaArea, SchemaDomande } from "@/components/seo/DatiStrutturati";
+import { AggiornatoIl } from "@/components/ui/AggiornatoIl";
 
 const meta = areaMeta.palestra;
 
@@ -142,6 +143,7 @@ export default function PalestraPage() {
         descrizione={meta.tagline}
         url="/palestra"
       />
+      <SchemaDomande domande={faqPalestra} percorso="/palestra" />
 
       <PageHero
         full
@@ -206,6 +208,7 @@ export default function PalestraPage() {
             <p className="text-sm text-muted">
               AcquaGym attiva solo nei mesi estivi (giugno, luglio, agosto).
             </p>
+            <AggiornatoIl percorso="/palestra" cosa="Orari aggiornati" />
           </div>
         </div>
       </section>

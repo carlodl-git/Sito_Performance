@@ -7,7 +7,7 @@ import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { allAreas } from "@/data/areas";
 import { contatti, indirizzoBreve, whatsappLink } from "@/data/contatti";
-import { SchemaCentro } from "@/components/seo/DatiStrutturati";
+import { SchemaCentro, SchemaSito } from "@/components/seo/DatiStrutturati";
 
 export const metadata: Metadata = {
   title: {
@@ -60,6 +60,7 @@ export default function HomePage() {
   return (
     <>
       <SchemaCentro />
+      <SchemaSito />
 
       <PageHero
         full

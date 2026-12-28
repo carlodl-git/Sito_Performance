@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { JsonLd, SchemaPercorso, riferimentoCentro } from "@/components/seo/DatiStrutturati";
 import { titolo, descrizione } from "@/lib/titoli";
 import { getTeamMember, getAllTeamSlugs, team } from "@/data/team";
 import { PageHero } from "@/components/ui/PageHero";
@@ -56,22 +57,25 @@ export default async function TeamMemberPage({ params }: Props) {
   const personSchema = {
     "@context": "https://schema.org",
     "@type": "Person",
+    "@id": `https://www.montecchiaperformancecenter.it/team/${member.slug}#persona`,
+    ...(member.photo && {
+      image: `https://www.montecchiaperformancecenter.it${member.photo}`,
+    }),
     name: member.name,
     jobTitle: member.role,
-    worksFor: {
-      "@type": "Organization",
-      name: "Montecchia Performance Center",
-      url: "https://www.montecchiaperformancecenter.it/",
-    },
+    worksFor: riferimentoCentro,
     description: member.shortDescription,
     url: `https://www.montecchiaperformancecenter.it/team/${member.slug}`,
   };
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
+      <JsonLd dati={personSchema} />
+      <SchemaPercorso
+        passi={[
+          { nome: "Il team", url: "/team" },
+          { nome: member.name, url: `/team/${member.slug}` },
+        ]}
       />
 
       <PageHero

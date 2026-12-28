@@ -42,7 +42,7 @@ opacità di Tailwind (`bg-area/10`) funzionano.
 | File | Cosa possiede |
 |---|---|
 | `areas.ts` | Anagrafica delle 4 aree: etichette, URL, sezioni della nav, foto, messaggio WhatsApp. Letto da home, header, footer, sitemap e dalle pagine. |
-| `aggiornamenti.ts` | Date vere della sitemap: quando cambia il contenuto di una pagina, aggiornare qui la sua data. |
+| `aggiornamenti.ts` | Date vere della sitemap: quando cambia il contenuto di una pagina, aggiornare qui la sua data. La stessa data compare nelle pagine ("aggiornati al") e decide quali pagine segnalare a Bing: un cron giornaliero (`vercel.json` → `/api/indexnow`) segnala quelle con data di ieri o di oggi. `/llms.txt` si genera da solo dai file in `data/`. |
 | `contatti.ts` | Indirizzo, telefono, email, orari, booking, social, link mappa. **Unico posto** dove modificarli. |
 | `services.ts` | I 15 servizi. Ogni servizio appartiene a un'area (`serviceArea`). |
 | `team.ts` | Le persone. `teamByArea()` per le sezioni delle aree. |

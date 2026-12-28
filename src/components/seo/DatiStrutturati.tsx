@@ -1,4 +1,7 @@
 import { contatti } from "@/data/contatti";
+import { aggiornataIl } from "@/data/aggiornamenti";
+import type { Domanda } from "@/data/faq";
+import type { Listino } from "@/data/prezzi";
 
 /* ============================================================
    DATI STRUTTURATI (JSON-LD)
@@ -43,6 +46,8 @@ const schemaCentro = {
     postalCode: contatti.cap,
     addressCountry: "IT",
   },
+  logo: `${BASE}/logo.png`,
+  image: `${BASE}/images/performance-esterno-tramonto.jpg`,
   telephone: contatti.telefono,
   email: contatti.email,
   vatID: contatti.piva,
@@ -60,12 +65,47 @@ const schemaCentro = {
   sameAs: [contatti.facebook, contatti.instagram],
 };
 
-/** L'entità del centro. Va emessa una volta sola per pagina. */
-export function SchemaCentro() {
+/**
+ * Il centro citato dalle altre pagine. Stesso `@id` del nodo completo,
+ * più nome e indirizzo web perché chi legge solo questa pagina capisca
+ * di chi si parla. È `Organization` e non l'attività locale: ripetuta
+ * senza indirizzo e orari, Google la segnalerebbe come incompleta.
+ */
+export const riferimentoCentro = {
+  "@type": "Organization",
+  "@id": ID_CENTRO,
+  name: contatti.nome,
+  url: `${BASE}/`,
+};
+
+/** Un blocco JSON-LD. */
+export function JsonLd({ dati }: { dati: object }) {
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaCentro) }}
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(dati) }}
+    />
+  );
+}
+
+/** L'entità del centro. Va emessa una volta sola per pagina. */
+export function SchemaCentro() {
+  return <JsonLd dati={schemaCentro} />;
+}
+
+/** Il sito, solo in home: dice a Google con che nome mostrarlo. */
+export function SchemaSito() {
+  return (
+    <JsonLd
+      dati={{
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "@id": `${BASE}/#sito`,
+        name: contatti.nome,
+        url: `${BASE}/`,
+        inLanguage: "it",
+        publisher: { "@id": ID_CENTRO },
+      }}
     />
   );
 }
@@ -78,24 +118,87 @@ export function SchemaArea({
   nome,
   descrizione,
   url,
+  listino,
 }: {
   nome: string;
   descrizione: string;
   url: string;
+  /** Solo prezzi già scritti nella pagina, mai altri. */
+  listino?: Listino[];
 }) {
-  const schema = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    name: nome,
-    description: descrizione,
-    url: `${BASE}${url}`,
-    provider: { "@id": ID_CENTRO },
-    areaServed: { "@type": "City", name: "Padova" },
-  };
   return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+    <JsonLd
+      dati={{
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "@id": `${BASE}${url}#servizio`,
+        name: nome,
+        description: descrizione,
+        url: `${BASE}${url}`,
+        provider: riferimentoCentro,
+        areaServed: { "@type": "City", name: "Padova" },
+        ...(listino && {
+          offers: listino.flatMap((l) =>
+            l.pacchetti.map((p) => ({
+              "@type": "Offer",
+              name: `${l.nome}, ${p.lezioni === 1 ? "lezione singola" : `${p.lezioni} lezioni`}`,
+              description: l.chi,
+              price: p.prezzo,
+              priceCurrency: "EUR",
+              url: `${BASE}${url}#prezzi`,
+            })),
+          ),
+        }),
+      }}
+    />
+  );
+}
+
+/** Le domande frequenti: le stesse che si leggono nella pagina. */
+export function SchemaDomande({
+  domande,
+  percorso,
+}: {
+  domande: Domanda[];
+  percorso: string;
+}) {
+  return (
+    <JsonLd
+      dati={{
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "@id": `${BASE}${percorso}#domande`,
+        url: `${BASE}${percorso}`,
+        inLanguage: "it",
+        dateModified: aggiornataIl(percorso),
+        mainEntity: domande.map((q) => ({
+          "@type": "Question",
+          name: q.d,
+          acceptedAnswer: { "@type": "Answer", text: q.r },
+        })),
+      }}
+    />
+  );
+}
+
+/** Il percorso della pagina: Home, elenco, pagina. */
+export function SchemaPercorso({
+  passi,
+}: {
+  passi: { nome: string; url: string }[];
+}) {
+  return (
+    <JsonLd
+      dati={{
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [{ nome: "Home", url: "/" }, ...passi].map((p, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          name: p.nome,
+          item: `${BASE}${p.url}`,
+        })),
+      }}
     />
   );
 }

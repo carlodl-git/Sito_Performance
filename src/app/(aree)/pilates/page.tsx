@@ -11,7 +11,8 @@ import { contatti } from "@/data/contatti";
 import { listinoReformer, reformerDaPerLezione, euro } from "@/data/prezzi";
 import { faqPilates } from "@/data/faq";
 import { DomandeFrequenti } from "@/components/ui/DomandeFrequenti";
-import { SchemaArea } from "@/components/seo/DatiStrutturati";
+import { SchemaArea, SchemaDomande } from "@/components/seo/DatiStrutturati";
+import { AggiornatoIl } from "@/components/ui/AggiornatoIl";
 
 // L'ordine della pagina segue chi arriva da Instagram e non è mai
 // venuto: come si comincia, quanto costa, quando, e solo dopo il metodo.
@@ -138,7 +139,9 @@ export default function StudioPilatesPage() {
         nome="Pilates Studio Reformer"
         descrizione={meta.tagline}
         url="/pilates"
+        listino={listinoReformer}
       />
+      <SchemaDomande domande={faqPilates} percorso="/pilates" />
 
       <PageHero
         full
@@ -244,6 +247,7 @@ export default function StudioPilatesPage() {
           <p className="mt-12 text-sm text-muted">
             Stagione 2026/2027. Prezzi IVA inclusa.
           </p>
+          <AggiornatoIl percorso="/pilates" cosa="Prezzi e orari aggiornati" className="mt-1" />
         </div>
       </section>
 

@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { JsonLd, SchemaPercorso, riferimentoCentro } from "@/components/seo/DatiStrutturati";
 import { titolo, descrizione } from "@/lib/titoli";
 import {
   getService,
@@ -70,11 +71,7 @@ export default async function ServizioPage({ params }: Props) {
     "@type": "Service",
     name: service.title,
     description: service.shortDescription,
-    provider: {
-      "@type": "Organization",
-      name: "Montecchia Performance Center",
-      url: "https://www.montecchiaperformancecenter.it/",
-    },
+    provider: riferimentoCentro,
     areaServed: {
       "@type": "Place",
       name: "Padova, Selvazzano Dentro",
@@ -84,9 +81,12 @@ export default async function ServizioPage({ params }: Props) {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+      <JsonLd dati={serviceSchema} />
+      <SchemaPercorso
+        passi={[
+          { nome: "Attività e servizi", url: "/servizi" },
+          { nome: service.title, url: `/servizi/${service.slug}` },
+        ]}
       />
 
       {/* Stesso hero di tutte le altre pagine, invece del blocco fatto a
