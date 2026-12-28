@@ -142,7 +142,7 @@ pagina: sono i due controlli che hanno pescato più errori.
    Cercare `TODO FOTO` nel codice.
 2. **Orari confermati da Carlo il 28/12/2026.** Quelli in `contatti.ts` sono
    ripresi dal WordPress in produzione (palestra 7.30-21, sab 7.30-16;
-   segreteria lun-gio 9.30-16, ven 9.30-15.30): vanno confermati. Da
+   segreteria lun-gio 9.30-16, ven 9.30-15.30). Sul sito la segreteria è su appuntamento. Da
    decidere anche se pubblicare il secondo numero (+39 049 8055550, sul
    vecchio sito etichettato "Golf"). L'indirizzo invece è verificato:
    golfmontecchia.it e la privacy policy dicono la stessa cosa.
