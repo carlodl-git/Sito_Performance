@@ -18,14 +18,14 @@ const meta = areaMeta.palestra;
 export const metadata: Metadata = {
   title: "Palestra e corsi a Padova (Selvazzano)",
   description:
-    "Palestra al Golf Club della Montecchia: corsi di gruppo, personal training, functional, yoga. Orario 2026/27, istruttori qualificati, su prenotazione.",
+    "Palestra al Golf Club della Montecchia: corsi di gruppo, Pilates Matwork, yoga, personal training e ingresso libero con uso degli attrezzi. Orario 2026/27.",
   alternates: {
     canonical: "https://www.montecchiaperformancecenter.it/palestra",
   },
   openGraph: {
     title: "Palestra e corsi a Padova | Montecchia Performance Center",
     description:
-      "Corsi di gruppo, personal training, functional e yoga al Golf Club della Montecchia.",
+      "Corsi di gruppo, personal training, yoga e ingresso libero al Golf Club della Montecchia.",
     url: "https://www.montecchiaperformancecenter.it/palestra",
     siteName: "Montecchia Performance Center",
     locale: "it_IT",
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   },
 };
 
-/** I tre modi di allenarsi nell'area: è la prima cosa da capire. */
+/** I quattro modi di allenarsi nell'area: è la prima cosa da capire. */
 const modalita = [
   {
     n: "01",
@@ -54,6 +54,13 @@ const modalita = [
     text: "In due o tre, con lo stesso trainer. Costa meno dell'individuale e mantiene la correzione su ogni esercizio.",
     link: { href: "/servizi/mini-group-training", label: "Come funziona" },
   },
+  {
+    // Carlo, 28/12/2026.
+    n: "04",
+    title: "Ingresso libero",
+    text: "Vieni negli orari di apertura della palestra e usi macchinari e attrezzi per conto tuo, senza seguire un corso. Per chi sa già come allenarsi e vuole i suoi tempi.",
+    link: { href: "/contatti", label: "Orari e contatti" },
+  },
 ];
 
 /**
@@ -70,6 +77,16 @@ const corsi = [
     desc: "Allenamento a corpo libero e con attrezzi per migliorare forza, mobilità e coordinazione. Sessioni di gruppo ad alta intensità adatte a tutti i livelli.",
     istruttore: "anna-simone",
     image: "/images/palestra-2.jpg",
+  },
+  {
+    // Lo stesso corso compare anche nella pagina Pilates.
+    // TODO FOTO: manca una foto del Matwork, questa è yoga sul prato.
+    name: "Pilates Matwork",
+    slug: "pilates",
+    desc: "Pilates a corpo libero, sul tappetino. Esercizi precisi per la forza profonda, la postura e la mobilità, senza impatto sulle articolazioni. Adatto a tutti i livelli.",
+    istruttore: "chiara-destro",
+    image: "/images/yoga-prato.jpg",
+    alt: "Lezione sul prato del Golf Club della Montecchia",
   },
   {
     name: "Yoga",
@@ -103,7 +120,8 @@ const gallery = [
 ];
 
 export default function PalestraPage() {
-  // Le attività dell'area che non sono corsi di gruppo né una delle tre
+  // Le attività dell'area che non sono corsi di gruppo né una delle
+  // quattro
   // modalità già raccontate: elencate in coda, senza ripetizioni.
   const giaRaccontati = [
     ...corsiSlugs,
@@ -125,7 +143,7 @@ export default function PalestraPage() {
       <PageHero
         full
         title={meta.label}
-        intro="Una grande sala corsi e una saletta per il personal training, con un calendario settimanale fisso. Gruppi contenuti: ai corsi c'è sempre un istruttore che guarda come ti muovi."
+        intro="Tre sale per i corsi, con un calendario settimanale fisso, e macchinari e attrezzi da usare anche a ingresso libero. Gruppi contenuti: ai corsi c'è sempre un istruttore che guarda come ti muovi."
         image={meta.image}
       >
         {/* L'offerta d'ingresso della palestra: per questo è rossa. Il
@@ -141,8 +159,8 @@ export default function PalestraPage() {
         <div className="container-narrow">
           <SectionHeading
             eyebrow="Come ti alleni"
-            title="Tre modi di allenarti"
-            intro="Puoi seguire il calendario dei corsi, lavorare uno a uno con un trainer, o stare in mezzo con il mini group. Si può anche combinare."
+            title="Quattro modi di allenarti"
+            intro="Puoi seguire il calendario dei corsi, lavorare uno a uno con un trainer, stare in mezzo con il mini group o entrare e allenarti da solo con gli attrezzi. Si può anche combinare."
           />
 
           <div className="mt-14">
@@ -165,7 +183,7 @@ export default function PalestraPage() {
         </div>
       </section>
 
-      {/* Orario: subito dopo i tre modi, perché il primo dice "segui il
+      {/* Orario: subito dopo i quattro modi, perché il primo dice "segui il
           calendario dei corsi" e chi legge lo cerca lì. */}
       <section id="orario" className="section-padding scroll-mt-24 bg-area-tint">
         <div className="container-narrow">
@@ -195,23 +213,21 @@ export default function PalestraPage() {
           <div className="grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
             <div>
               <p className="eyebrow">Gli spazi</p>
-              <h3 className="heading-sub mt-4">Due sale, più lo studio</h3>
+              <h3 className="heading-sub mt-4">Tre sale per i corsi</h3>
               <p className="mt-5 max-w-[46ch] text-ink-soft">
-                Una grande sala corsi, con i macchinari e gli attrezzi per il
-                lavoro a corpo libero, e una saletta riservata al personal
-                training, dove si lavora uno a uno senza spettatori. Sono
-                dimensionate per gruppi contenuti: non ci si aspetta la coda a
-                un attrezzo.
+                I corsi si tengono in tre sale, dimensionate per gruppi
+                contenuti. La più grande ha i macchinari e gli attrezzi per il
+                lavoro a corpo libero, che puoi usare anche a ingresso libero.
               </p>
               <p className="mt-4 max-w-[46ch] text-ink-soft">
-                La terza sala del centro è lo{" "}
+                Per il Reformer c&apos;è lo{" "}
                 <Link
                   href="/pilates"
                   className="text-area underline underline-offset-4"
                 >
                   studio Pilates
                 </Link>
-                , con il Reformer: ha spazi e istruttrice sue.
+                , con la sua pagina, i suoi orari e i suoi prezzi.
               </p>
             </div>
             <div className="grid grid-cols-2 gap-3">
@@ -261,7 +277,7 @@ export default function PalestraPage() {
                 >
                   <Image
                     src={course.image}
-                    alt={course.name}
+                    alt={course.alt ?? course.name}
                     fill
                     className="object-cover"
                     sizes="(max-width: 1024px) 100vw, 50vw"

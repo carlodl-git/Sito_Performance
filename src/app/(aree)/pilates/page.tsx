@@ -1,9 +1,10 @@
 import Image from "next/image";
+import Link from "next/link";
 import type { Metadata } from "next";
 import { PageHero } from "@/components/ui/PageHero";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { CourseTimetable } from "@/components/ui/CourseTimetable";
-import { schedulePilates } from "@/data/courses";
+import { schedulePilates, orariDi, istruttoriDi } from "@/data/courses";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { areaMeta } from "@/data/areas";
 import { contatti } from "@/data/contatti";
@@ -26,14 +27,14 @@ export const metadata: Metadata = {
     absolute: "Pilates Studio Reformer a Selvazzano Dentro (Padova)",
   },
   description:
-    "Pilates Studio Reformer alla Montecchia: lezioni individuali, mini gruppi da 3 e circuito fino a 6 con Reformer, Springboard e altri attrezzi. Selvazzano Dentro, Padova.",
+    "Pilates Studio Reformer alla Montecchia: lezioni individuali, mini gruppi da 3 e circuito fino a 6. A calendario anche Pilates Matwork e yoga. Selvazzano Dentro, Padova.",
   alternates: {
     canonical: "https://www.montecchiaperformancecenter.it/pilates",
   },
   openGraph: {
     title: "Pilates Studio Reformer alla Montecchia",
     description:
-      "Pilates sul Reformer: individuale, mini gruppo da 3 e circuito fino a 6. Selvazzano Dentro, Padova.",
+      "Pilates sul Reformer: individuale, mini gruppo da 3 e circuito fino a 6. Anche Matwork e yoga. Selvazzano Dentro, Padova.",
     url: "https://www.montecchiaperformancecenter.it/pilates",
     siteName: "Pilates Studio Reformer alla Montecchia",
     locale: "it_IT",
@@ -98,6 +99,22 @@ const lezioni = [
   },
 ];
 
+/** Le lezioni senza Reformer. Giorni e istruttrice arrivano da courses.ts. */
+const tappetino = [
+  {
+    name: "Pilates Matwork",
+    corso: "Pilates Matwork",
+    slug: "pilates",
+    text: "Il Pilates a corpo libero, in gruppo. Gli stessi principi del Reformer, controllo, respiro e precisione, usando il peso del proprio corpo.",
+  },
+  {
+    name: "Yoga",
+    corso: "Hatha Yoga",
+    slug: "yoga",
+    text: "Hatha Yoga in gruppo: respiro, postura e consapevolezza. Lavora su flessibilità, equilibrio e gestione dello stress. Adatto a tutti i livelli.",
+  },
+];
+
 const aChi = [
   "Chi passa molte ore seduto e accusa tensioni a schiena, collo e spalle",
   "Chi torna al movimento dopo una pausa lunga, una gravidanza o un infortunio",
@@ -117,7 +134,7 @@ export default function StudioPilatesPage() {
       <PageHero
         full
         title={meta.label}
-        intro={`Uno studio dedicato al Pilates sul Reformer. Lezioni individuali, in mini gruppo da 3 e in circuito fino a 6, sempre con un'istruttrice accanto. Da ${euro(reformerDaPerLezione)} a lezione.`}
+        intro={`Uno studio dedicato al Pilates sul Reformer. Lezioni individuali, in mini gruppo da 3 e in circuito fino a 6, sempre con un'istruttrice accanto. Da ${euro(reformerDaPerLezione)} a lezione. E sul tappetino, Pilates Matwork e yoga.`}
         image={meta.image}
       >
         <div className="flex flex-wrap gap-4">
@@ -163,7 +180,7 @@ export default function StudioPilatesPage() {
         <div className="container-narrow">
           <SectionHeading
             eyebrow="Lezioni e prezzi"
-            title="Tre modi di fare Pilates"
+            title="Tre modi di fare Reformer"
             intro="Sempre su prenotazione, sempre con l'istruttrice accanto."
           />
 
@@ -212,9 +229,41 @@ export default function StudioPilatesPage() {
         </div>
       </section>
 
+      {/* Matwork e yoga: il Reformer resta il centro della pagina, ma
+          chi li cerca deve trovarli qui (Carlo, 28/12/2026). */}
+      <section id="matwork-yoga" className="section-padding scroll-mt-24">
+        <div className="container-narrow">
+          <SectionHeading
+            eyebrow="Sul tappetino"
+            title="Anche Pilates Matwork e yoga"
+            intro="Due corsi di gruppo senza Reformer, a calendario ogni settimana. Solo su prenotazione."
+          />
+          <div className="mt-14 grid gap-x-8 gap-y-12 md:grid-cols-2">
+            {tappetino.map((t) => (
+              <div key={t.name} className="border-t border-line pt-7">
+                <h3 className="heading-sub">{t.name}</h3>
+                <p className="mt-3 text-sm font-medium text-area">
+                  {orariDi(t.corso)}
+                </p>
+                <p className="mt-5 text-[0.95rem] leading-relaxed text-ink-soft">
+                  {t.text}
+                </p>
+                <p className="mt-4 text-sm text-muted">
+                  Con {istruttoriDi(t.corso)}
+                </p>
+                <Link href={`/servizi/${t.slug}`} className="link-area mt-6">
+                  Scheda completa
+                  <span aria-hidden>→</span>
+                </Link>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* ============================================================
           IL PILATES A CALENDARIO
-          Mini gruppo e circuito dallo studio, Matwork dalla sala
+          Mini gruppo e circuito dallo studio, Matwork e yoga dalla sala
           corsi: un calendario solo, perché chi cerca "Pilates" non sa
           (e non deve sapere) in quale sala si fa. I dati sono in
           data/courses.ts, `schedulePilates`.
@@ -222,12 +271,12 @@ export default function StudioPilatesPage() {
           Subito dopo il manifesto: chi arriva qui vuole sapere prima di
           tutto quando può venire, il metodo lo legge dopo.
           ============================================================ */}
-      <section id="orario" className="section-padding scroll-mt-24">
+      <section id="orario" className="section-padding scroll-mt-24 bg-area-tint">
         <div className="container-narrow">
           <SectionHeading
             eyebrow="Calendario"
             title="Orario delle lezioni"
-            intro="Stagione 2026/2027: mini gruppi sul Reformer (massimo 3), circuito con Reformer, Springboard e altri attrezzi (massimo 6) e Pilates Matwork. Le lezioni individuali si concordano volta per volta, sull'agenda dell'istruttrice."
+            intro="Stagione 2026/2027: mini gruppi sul Reformer (massimo 3), circuito con Reformer, Springboard e altri attrezzi (massimo 6), Pilates Matwork e yoga. Le lezioni individuali si concordano volta per volta, sull'agenda dell'istruttrice."
           />
           <div className="mt-12">
             <CourseTimetable calendario={schedulePilates} />

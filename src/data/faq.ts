@@ -28,6 +28,10 @@ export const faqPilates: Domanda[] = [
     r: "Nel mini gruppo siete al massimo in tre, tutti sul Reformer, e l'istruttrice corregge ognuno su ogni esercizio. Nel circuito siete al massimo in sei e si gira tra Reformer, Springboard e altri attrezzi.",
   },
   {
+    d: "Fate anche Pilates Matwork e yoga?",
+    r: "Sì, sono corsi di gruppo a calendario, sul tappetino e senza Reformer. Trovi giorni e orari in questa pagina, insieme alle lezioni sul Reformer.",
+  },
+  {
     d: "Entro quando vanno usati i pacchetti?",
     r: "Il pacchetto da 5 lezioni entro 2 mesi, quello da 10 entro 4, quello da 20 entro 7.",
   },
@@ -41,7 +45,7 @@ export const faqPalestra: Domanda[] = [
   soci,
   {
     d: "Non mi alleno da anni. Fa per me?",
-    r: "Sì. I corsi sono per tutti i livelli e in sala c'è sempre un istruttore che guarda come ti muovi. Se riparti da zero, si comincia dalla consulenza gratuita.",
+    r: "Sì. I corsi sono per tutti i livelli e c'è sempre un istruttore che guarda come ti muovi. Se riparti da zero, si comincia dalla consulenza gratuita.",
   },
   {
     d: "Non so quale corso scegliere.",
@@ -49,7 +53,7 @@ export const faqPalestra: Domanda[] = [
   },
   {
     d: "Quanto costa?",
-    r: "Ci sono abbonamenti da 2 o 3 ingressi a settimana, l'abbonamento Open per tutti i corsi e il carnet da 10 ingressi. Il listino della stagione te lo mandiamo su WhatsApp.",
+    r: "Ci sono abbonamenti da 2 o 3 ingressi a settimana, l'abbonamento Open per tutti i corsi e il carnet da 10 ingressi. C'è anche l'ingresso libero, per usare gli attrezzi senza seguire un corso. Il listino della stagione te lo mandiamo su WhatsApp.",
   },
   {
     d: "Come si prenota un corso?",

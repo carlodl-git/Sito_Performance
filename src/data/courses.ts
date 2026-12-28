@@ -161,13 +161,13 @@ const scheduleReformer: ScheduleRow[] = [
   { start: "19:15", courses: [null, null, C, null, null, null, null] },
 ];
 
-/** I corsi di Pilates nella sala corsi: il Matwork. */
-const corsiPilatesSala = ["Pilates Matwork"];
+/** I corsi sul tappetino mostrati anche nella pagina Pilates. */
+const corsiPilatesSala = ["Pilates Matwork", "Hatha Yoga"];
 
 /**
- * Il calendario della pagina Pilates: Reformer più Matwork, fusi per
- * orario. Due calendari sorgente e una vista sola, così il Matwork
- * resta scritto in un posto.
+ * Il calendario della pagina Pilates: Reformer più Matwork e yoga,
+ * fusi per orario. Due calendari sorgente e una vista sola, così
+ * Matwork e yoga restano scritti in un posto.
  */
 export const schedulePilates: ScheduleRow[] = schedule
   .map((r) => ({
@@ -209,7 +209,7 @@ export const famiglie: Record<Famiglia, { label: string; descrizione: string }> 
     descrizione: "Ritmo continuo, per fiato e dispendio.",
   },
   "corpo-mente": {
-    label: "Corpo e mente",
+    label: "Yoga e core",
     descrizione: "Controllo, respiro, mobilità e postura.",
   },
   golf: {
@@ -271,6 +271,22 @@ export const corsiInCalendario: string[] = schedule
   .reduce<(string | null)[]>((acc, r) => acc.concat(r.courses), [])
   .filter((c): c is string => c !== null)
   .filter((c, i, tutti) => tutti.indexOf(c) === i);
+
+/** Giorni e ore d'inizio di un corso: "Mar e Gio, ore 16:20, 17:30 e 20:10". */
+export function orariDi(corso: string): string {
+  const elenco = (v: string[]) =>
+    v.length < 2 ? v.join("") : `${v.slice(0, -1).join(", ")} e ${v[v.length - 1]}`;
+  const giorniPerOre: Record<string, string[]> = {};
+  scheduleDays.forEach((giorno, i) => {
+    const ore = schedule.filter((r) => r.courses[i] === corso).map((r) => r.start);
+    if (ore.length === 0) return;
+    const chiave = elenco(ore);
+    giorniPerOre[chiave] = [...(giorniPerOre[chiave] ?? []), giorno];
+  });
+  return Object.entries(giorniPerOre)
+    .map(([ore, giorni]) => `${elenco(giorni)}, ore ${ore}`)
+    .join("; ");
+}
 
 /** Le famiglie effettivamente presenti, per non stampare una legenda con voci vuote. */
 export function famigliePresenti(

@@ -49,11 +49,10 @@ export const areaMeta: Record<Area, AreaMeta> = {
     label: "Palestra & Corsi",
     navLabel: "Palestra",
     href: "/palestra",
-    tagline: "Sala corsi attrezzata e personal training",
-    // Il centro ha tre sale, ma una è lo studio Pilates, che qui è
-    // un'area a sé: la palestra ne descrive due e rimanda alla terza.
+    tagline: "Tre sale per i corsi, personal training e ingresso libero",
+    // Le sale per i corsi sono tre (Carlo, 28/12/2026).
     blurb:
-      "Una grande sala corsi, con macchinari e attrezzi per il lavoro a corpo libero, e una saletta riservata al personal training. Il calendario settimanale copre functional, tonificazione, core e Fit for Golf: ai corsi c'è sempre un istruttore, sempre su prenotazione.",
+      "Tre sale per i corsi, personal training e ingresso libero con macchinari e attrezzi. Il calendario settimanale copre functional, tonificazione, core, Pilates Matwork, yoga e Fit for Golf: ai corsi c'è sempre un istruttore, sempre su prenotazione.",
     image: {
       src: "/images/Palestra_hero.jpg",
       alt: "La sala corsi: soffitto in travi di legno, cardio, sacco da boxe e attrezzatura funzionale",
@@ -66,7 +65,7 @@ export const areaMeta: Record<Area, AreaMeta> = {
     href: "/pilates",
     tagline: "Individuale, mini gruppo da 3 o circuito fino a 6",
     blurb:
-      "Uno studio dedicato al Pilates sul Reformer: lavoro di precisione su forza profonda, mobilità e postura, seguito da vicino dall'istruttrice.",
+      "Uno studio dedicato al Pilates sul Reformer: lavoro di precisione su forza profonda, mobilità e postura, seguito da vicino dall'istruttrice. A calendario anche Pilates Matwork e yoga.",
     // TODO FOTO: non esiste ancora una foto del Reformer né dello studio.
     // Questa è una lezione all'aperto sul prato del club: è una foto vera,
     // ma non è il Pilates. L'alt dice quello che si vede, non quello che

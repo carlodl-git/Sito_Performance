@@ -92,8 +92,7 @@
   }
   /* Le tre famiglie del Pilates: Matwork, mini gruppo e circuito.
      Nel calendario della pagina Pilates stanno da sole, e il Matwork
-     ha un colore suo invece del salvia di "Corpo e mente": su quella
-     pagina "Corpo e mente" non diceva cosa fosse la lezione. */
+     ha un colore suo invece del salvia, che lì è dello yoga. */
   [data-famiglia="matwork"] {
     --famiglia: 74 101 120; /* #4A6578, ardesia blu: 5.8:1 sull'avorio */
     --famiglia-tint: 234 239 242; /* #EAEFF2 */
